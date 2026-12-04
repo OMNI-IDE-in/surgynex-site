@@ -2,48 +2,47 @@ import { useEffect, useState } from "react";
 import lockupImg from "@/assets/surgynex-lockup.png";
 
 const SESSION_KEY = "surgynexIntroSeen";
-const INTRO_DURATION_MS = 960;
+const FALLBACK_UNMOUNT_MS = 1650;
 
 /**
- * 0.95s Architectural Split-Panel Brand Intro (Zero-Flash, Zero-Cloaking, SEO-Safe).
+ * 1.45s Architectural Split-Panel Brand Intro (Zero-Flash, iPhone-Safe, SEO-Safe).
  *
- * - Painted on frame 0 so visitors NEVER see a flash of the page before the curtain.
- * - Pure CSS keyframes split open smoothly at 0.48s -> 0.92s even before JS hydrates,
- *   keeping Chrome LCP ~1.0s (well inside Google's 2.5s green bar) and CLS = 0.000.
- * - Zero User-Agent sniffing (100% compliant with Google's Anti-Cloaking policy).
- * - Marked `role="presentation" aria-hidden="true"` so assistive tech & crawlers read
- *   the real `<main>` and `<h1>Surgynex</h1>` directly underneath.
- * - Plays once per session (subsequent visits skip immediately via `html.intro-seen`).
+ * - Painted on frame 0 so visitors never see a flash of the page before the curtain.
+ * - Uses CSS `onAnimationEnd` (never `performance.now()`), so slow mobile/iPhone
+ *   network handshakes NEVER cut the animation short to 0ms.
+ * - Zero User-Agent cloaking (100% compliant with Google's Anti-Cloaking policy).
+ * - Marked `role="presentation" aria-hidden="true"` so Googlebot, Bingbot, and AI
+ *   crawlers read `<main>`, `<h1>Surgynex</h1>`, and JSON-LD directly underneath.
+ * - Reveals the hero by 1.45s (well inside Google's 2.5s green LCP bar, CLS = 0).
  */
 export function SurgynexIntroCurtain() {
   const [hidden, setHidden] = useState(false);
+
+  const finishIntro = () => {
+    document.documentElement.classList.add("intro-seen");
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // private mode
+    }
+    setHidden(true);
+  };
 
   useEffect(() => {
     const alreadySeen = document.documentElement.classList.contains("intro-seen");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (alreadySeen || reduced) {
-      document.documentElement.classList.add("intro-seen");
-      setHidden(true);
+      finishIntro();
       return;
     }
 
-    const endIntro = () => {
-      document.documentElement.classList.add("intro-seen");
-      try {
-        sessionStorage.setItem(SESSION_KEY, "1");
-      } catch {
-        // private mode
-      }
-      setHidden(true);
-    };
-
-    const remaining = Math.max(0, INTRO_DURATION_MS - performance.now());
-    const timer = window.setTimeout(endIntro, remaining);
+    // Safety fallback measured from mount (never from performance.now())
+    const timer = window.setTimeout(finishIntro, FALLBACK_UNMOUNT_MS);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        endIntro();
+        finishIntro();
       }
     };
 
@@ -54,16 +53,6 @@ export function SurgynexIntroCurtain() {
     };
   }, []);
 
-  const handleSkip = () => {
-    document.documentElement.classList.add("intro-seen");
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // private mode
-    }
-    setHidden(true);
-  };
-
   if (hidden) return null;
 
   return (
@@ -72,9 +61,12 @@ export function SurgynexIntroCurtain() {
       className="sgx-preloader"
       role="presentation"
       aria-hidden="true"
-      onClick={handleSkip}
+      onClick={finishIntro}
     >
-      <div className="sgx-preloader__panel sgx-preloader__panel--top" />
+      <div
+        className="sgx-preloader__panel sgx-preloader__panel--top"
+        onAnimationEnd={finishIntro}
+      />
       <div className="sgx-preloader__panel sgx-preloader__panel--bottom" />
 
       <div className="sgx-preloader__inner">

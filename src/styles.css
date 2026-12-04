@@ -139,7 +139,7 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL SPLIT-PANEL BRAND INTRO (0.95s CSS-driven, zero-flash, zero-video)
+   ARCHITECTURAL SPLIT-PANEL BRAND INTRO (1.45s CSS-driven, iPhone & SEO safe)
    ========================================================================== */
 html.intro-seen .sgx-preloader {
   display: none !important;
@@ -153,7 +153,7 @@ html.intro-seen .sgx-preloader {
   place-items: center;
   overflow: hidden;
   cursor: pointer;
-  animation: sgxIntroRetire 0s linear 0.94s forwards;
+  animation: sgxIntroRetire 0s linear 1.48s forwards;
 }
 
 @keyframes sgxIntroRetire {
@@ -167,34 +167,38 @@ html.intro-seen .sgx-preloader {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 50.4%;
+  height: 50.5%;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   background-image: linear-gradient(160deg, #fbf9f5 0%, #faf7f2 60%, #ede7db 100%);
   background-size: 100% 100vh;
+  background-size: 100% 100dvh;
   background-repeat: no-repeat;
 }
 
 .sgx-preloader__panel--top {
   top: 0;
   background-position: left top;
-  animation: sgxPanelUp 0.44s cubic-bezier(0.76, 0, 0.24, 1) 0.48s forwards;
+  animation: sgxPanelUp 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.85s forwards;
 }
 
 .sgx-preloader__panel--bottom {
   bottom: 0;
   background-position: left bottom;
-  animation: sgxPanelDown 0.44s cubic-bezier(0.76, 0, 0.24, 1) 0.48s forwards;
+  animation: sgxPanelDown 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.85s forwards;
 }
 
 @keyframes sgxPanelUp {
   to {
-    transform: translateY(-100.5%);
+    transform: translate3d(0, -101%, 0);
   }
 }
 
 @keyframes sgxPanelDown {
   to {
-    transform: translateY(100.5%);
+    transform: translate3d(0, 101%, 0);
   }
 }
 
@@ -206,21 +210,21 @@ html.intro-seen .sgx-preloader {
   align-items: center;
   padding: 0 24px;
   pointer-events: none;
-  animation: sgxContentOut 0.2s cubic-bezier(0.6, 0, 0.8, 0.2) 0.42s forwards;
+  animation: sgxContentOut 0.26s cubic-bezier(0.6, 0, 0.8, 0.2) 0.74s forwards;
 }
 
 @keyframes sgxContentOut {
   to {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
 .sgx-preloader__lockup {
   width: min(320px, 72vw);
   opacity: 0;
-  transform: translateY(8px) scale(0.97);
-  animation: sgxLockupIn 0.34s cubic-bezier(0.2, 0.85, 0.25, 1) 0.03s forwards;
+  transform: translate3d(0, 10px, 0) scale(0.97);
+  animation: sgxLockupIn 0.45s cubic-bezier(0.2, 0.85, 0.25, 1) 0.06s forwards;
 }
 
 .sgx-preloader__lockup img {
@@ -232,7 +236,7 @@ html.intro-seen .sgx-preloader {
 @keyframes sgxLockupIn {
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -248,7 +252,7 @@ html.intro-seen .sgx-preloader {
     transparent
   );
   transform: scaleX(0);
-  animation: sgxRuleIn 0.28s cubic-bezier(0.76, 0, 0.24, 1) 0.16s forwards;
+  animation: sgxRuleIn 0.38s cubic-bezier(0.76, 0, 0.24, 1) 0.24s forwards;
 }
 
 @keyframes sgxRuleIn {
@@ -266,14 +270,14 @@ html.intro-seen .sgx-preloader {
   color: #4b5563;
   text-align: center;
   opacity: 0;
-  transform: translateY(6px);
-  animation: sgxSubIn 0.26s ease 0.22s forwards;
+  transform: translate3d(0, 6px, 0);
+  animation: sgxSubIn 0.34s ease 0.34s forwards;
 }
 
 @keyframes sgxSubIn {
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
