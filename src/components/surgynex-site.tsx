@@ -333,7 +333,46 @@ function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Featured &amp; Verified Launches
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://www.producthunt.com/products/surgynex?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-surgynex"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block transition-opacity hover:opacity-85"
+            >
+              <img
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1343681&theme=light&t=1796403182639"
+                alt="Surgynex - India's 1st offline 3D spine navigation & surgical robot | Product Hunt"
+                width={250}
+                height={54}
+                loading="lazy"
+                className="h-9 w-auto"
+              />
+            </a>
+            <a
+              href="https://launchbuff.com/products/surgynex-ikj6rx"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Featured on LaunchBuff"
+              className="inline-block transition-opacity hover:opacity-85"
+            >
+              <img
+                src="https://launchbuff.com/badge-featured-light.svg"
+                alt="Featured on LaunchBuff"
+                width={256}
+                height={80}
+                loading="lazy"
+                className="h-9 w-auto"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} SURGYNEX · A BABELL GROUP Company.</p>
           <p>Spine surgical navigation with robotic arm guidance.</p>
           <a href="#top" className="transition-colors hover:text-foreground">

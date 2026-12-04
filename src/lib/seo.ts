@@ -26,6 +26,8 @@ export const INDEXNOW_KEY = "7f4e9c2a8b1d6e0f3a5c8d2e9b4f1a6c";
 export const ORG_SAME_AS: string[] = [
   PARENT_ORG_URL,
   SITE_URL,
+  "https://www.producthunt.com/products/surgynex",
+  "https://launchbuff.com/products/surgynex-ikj6rx",
 ];
 
 export const SITE_ROUTES = [
