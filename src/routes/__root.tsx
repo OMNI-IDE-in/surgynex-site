@@ -112,6 +112,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(sessionStorage.getItem('surgynexIntroSeen')==='1'){document.documentElement.classList.add('intro-seen');}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body>
         {children}

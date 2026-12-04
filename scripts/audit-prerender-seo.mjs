@@ -151,12 +151,15 @@ for (const route of ROUTES) {
     fail(`${route}: legacy email contact@omniide.com still present in HTML`);
   }
 
-  // 8. Ensure ZERO preloader overlay or UA-cloaking script exists in static HTML for bots/AI crawlers
-  if (html.includes('id="sgx-preloader"') || html.includes("sgx-preloader")) {
-    fail(`${route}: preloader overlay found in static SSR HTML (should be client-only progressive enhancement)`);
-  }
+  // 8. Ensure ZERO UA-cloaking script exists in static HTML and preloader stays presentation-only
   if (html.includes("navigator.userAgent")) {
     fail(`${route}: User-Agent sniffing detected in static HTML (Google anti-cloaking violation risk)`);
+  }
+  if (route !== "/" && html.includes('id="sgx-preloader"')) {
+    fail(`${route}: preloader should only exist on homepage, not sub-routes`);
+  }
+  if (route === "/" && html.includes('id="sgx-preloader"') && !html.includes('aria-hidden="true"')) {
+    fail(`${route}: preloader missing aria-hidden="true"`);
   }
 
   // 9. Check no unrendered error fallback

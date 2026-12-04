@@ -139,8 +139,12 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL SPLIT-PANEL BRAND INTRO (0.95s progressive-enhancement, zero-video)
+   ARCHITECTURAL SPLIT-PANEL BRAND INTRO (0.95s CSS-driven, zero-flash, zero-video)
    ========================================================================== */
+html.intro-seen .sgx-preloader {
+  display: none !important;
+}
+
 .sgx-preloader {
   position: fixed;
   inset: 0;
