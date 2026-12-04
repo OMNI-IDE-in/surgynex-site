@@ -338,14 +338,14 @@ function Index() {
                       <ArrowRight className="size-3.5" />
                     </Link>
                     {product.download ? (
-                      <a
-                        href={product.download}
-                        download
-                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+                      <button
+                        type="button"
+                        onClick={openDownloadModal}
+                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                       >
                         <Download className="size-3.5" />
-                        Installer
-                      </a>
+                        Installers
+                      </button>
                     ) : (
                       <span className="text-xs font-medium text-primary">Flagship #1</span>
                     )}

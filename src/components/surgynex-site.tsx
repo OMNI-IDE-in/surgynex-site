@@ -171,24 +171,41 @@ function SiteHeader() {
         {menuOpen ? (
           <nav
             aria-label="Mobile navigation"
-            className="absolute inset-x-0 top-full flex flex-col gap-4 border-b border-border bg-background px-6 py-6 shadow-sm lg:hidden"
+            className="fixed inset-x-0 top-[4.25rem] bottom-0 z-50 flex flex-col justify-between overflow-y-auto bg-background px-6 py-8 lg:hidden"
           >
-            {navLinks.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={closeMenu}
-                className="text-base text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button asChild className="w-full rounded-sm mt-2">
-              <Link to="/contact" onClick={closeMenu}>
-                Request a demonstration
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="flex flex-col gap-5">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={closeMenu}
+                  className="border-b border-border/60 pb-3 text-lg font-medium text-foreground"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Button asChild size="lg" className="mt-2 h-12 w-full rounded-sm">
+                <Link to="/contact" onClick={closeMenu}>
+                  Request a demonstration
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+            <div className="mt-8 border-t border-border pt-6 text-xs text-muted-foreground space-y-1.5">
+              <p className="font-semibold uppercase tracking-wider text-primary">
+                Surgynex · BABELL GROUP
+              </p>
+              <p>
+                <a href="mailto:contact@surgynex.com" className="hover:text-foreground">
+                  contact@surgynex.com
+                </a>{" "}
+                ·{" "}
+                <a href="tel:+919845325913" className="hover:text-foreground">
+                  +91 98453 25913
+                </a>
+              </p>
+              <p>Bengaluru 560060, Karnataka, India</p>
+            </div>
           </nav>
         ) : null}
       </div>

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 
-import { ContactBand } from "@/components/surgynex-site";
+import { ContactBand, useSurgynexModals } from "@/components/surgynex-site";
 import {
   SITE_URL,
   buildPageHead,
@@ -76,6 +76,7 @@ export const Route = createFileRoute("/products/")({
 });
 
 function ProductsIndexPage() {
+  const { openDownloadModal } = useSurgynexModals();
   return (
     <>
       <section className="border-b border-border bg-secondary/50">
@@ -142,14 +143,14 @@ function ProductsIndexPage() {
                       <ArrowRight className="size-3.5" />
                     </Link>
                     {product.download ? (
-                      <a
-                        href={product.download}
-                        download
-                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+                      <button
+                        type="button"
+                        onClick={openDownloadModal}
+                        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                       >
                         <Download className="size-3.5" />
-                        Download ({product.fileSize})
-                      </a>
+                        Installers ({product.fileSize})
+                      </button>
                     ) : (
                       <span className="text-xs font-medium text-primary">Flagship #1</span>
                     )}
