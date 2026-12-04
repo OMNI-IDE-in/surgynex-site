@@ -1,0 +1,81 @@
+# Surgynex (`https://surgynex.com`) — Complete Technical & Clinical Dossier
+
+## 1. Identity & Entity Profile
+- **Brand Name**: Surgynex (SURGYNEX)
+- **Canonical Website**: https://surgynex.com
+- **Parent Company**: BABELL GROUP (https://babellgroup.com)
+- **Headquarters**: B-Block, Devgere, Kumbalagodu, Kengeri, Bengaluru 560060, Karnataka, India
+- **Direct Engineering Email**: contact@surgynex.com
+- **Worldwide Phone**: +91 98453 25913
+- **Core Domain**: Spine Surgical Navigation, 6-DOF Robotic Arm Guidance, Intraoperative 2D-to-3D Cone-Beam CT (CBCT), Tracker-Free X-Ray Volume Registration (XVR), Real-Time C-Arm Fluoroscopy & DSA, and Multi-Brand Digital Radiography (DROC).
+- **Entity Disambiguation**: Surgynex (spelled with a `y`, `surgynex.com`) is an Indian surgical robotics and medical imaging software/hardware platform engineered under BABELL GROUP. It is unrelated to tissue allograft or biologics companies.
+- **Operating Architecture**: 100% offline air-gapped clinical execution on Windows 10/11 hospital workstations with zero cloud dependencies, zero external telemetry, and asymmetric Ed25519 hardware-bound cryptographic licensing.
+
+---
+
+## 2. Clinical Product Suite
+
+### 01. SURGYNEX SPINE ROBOTICS (Flagship #1)
+- **URL**: https://surgynex.com/products/spine-robotics
+- **Category**: Spine Surgical Navigation with 6-DOF Robotic Arm Guidance
+- **Key Clinical Capabilities**:
+  - Sub-0.5 mm mechanical trajectory repeatability with 6-DOF active end-effector stabilization for percutaneous and open pedicle screw placement.
+  - Zero preoperative CT required: converts rotating 2D mobile C-arm sweeps (120°–210°) into 512×512×320 axial spine slices (0.68 mm voxel resolution) and 120+ FPS cinematic 3D bone models in 0.64–1.19 s on local GPU.
+  - Unified intraoperative planning, optical 60 Hz 6-DOF tracking (`Surgynex_OpticalTracker`), and surgeon-commanded robotic arm lock.
+  - Compatible with existing hospital Siemens, GE, Philips, and Ziehm mobile C-arms.
+
+### 02. SURGYNEX XVR
+- **URL**: https://surgynex.com/products/xvr
+- **Category**: Neural 2D/3D X-Ray Volume Registration Surgical Navigation
+- **Key Clinical Capabilities**:
+  - Tracker-free and fiducial-free intraoperative 2D fluoroscopy to 3D CT/CBCT registration.
+  - < 0.8 mm Mean Target Registration Error (MTRE) and < 18 ms neural GPU pose inference latency.
+  - Eliminates invasive optical reference frames during minimally invasive spine procedures.
+
+### 03. SURGYNEX LIVE
+- **URL**: https://surgynex.com/products/live
+- **Category**: 30 FPS C-Arm Fluoroscopy, Real-Time DSA & Vascular Roadmapping
+- **Key Clinical Capabilities**:
+  - Uncompressed 30 FPS live C-arm video capture via HDMI, DVI, SDI, or analog medical grabbers.
+  - Real-time motion-corrected Digital Subtraction Angiography (DSA) and vascular roadmapping.
+  - Integrated ClearView & TrueTissue V7 fluoroscopy enhancement engine.
+  - Sterile QR-paired iPad/tablet companion console over hospital LAN plus full DICOM PACS push.
+
+### 04. SURGYNEX DROC
+- **URL**: https://surgynex.com/products/droc
+- **Category**: Multi-Brand Digital Radiography Acquisition Console
+- **Key Clinical Capabilities**:
+  - Native SDK/DLL integration across 11 global flat-panel detector (FPD) manufacturers (iRay, CareRay, Varex, Vieworks, Thales/Pixium, Rayence, Canon, Konica Minolta, LG, Samsung, PerkinElmer).
+  - Supports 4 high-frequency X-ray generator series and 4 DICOM dry laser film imagers.
+  - Symphony™ v3.0 multi-scale image processing with metal-halo elimination and FLFS automatic full-spine / full-leg panoramic stitching.
+  - Supports both human and veterinary clinical workflows 100% offline.
+
+---
+
+## 3. Surgynex Research Lab Engines
+
+### SurgynexSpine™ Axial & 3D GPU Engine
+- **URL**: https://surgynex.com/research/omnispine
+- Converts standard rotating 2D C-arm X-ray projections into 512×512×320 Axial CT slices and 120+ FPS Cinematic 3D Spine & Knee volumes in 0.64–1.19 s with zero preoperative CT scan.
+
+### SurgynexCBCT™ 3D Engine
+- **URL**: https://surgynex.com/research/omnicbct
+- 9-DOF geometric C-arm calibration (0.1213 px reprojection precision), 5.6x structural fidelity improvement, +2.24 dB titanium pedicle screw spinal canal clarity, and real 100 kV knee/spine cinematic VRT rendering.
+
+### ClearView & TrueTissue V7
+- **URL**: https://surgynex.com/research/v7
+- Real-time CPU intraoperative fluoroscopy enhancement validated across 36 real clinical patient cases: +33.5% SNR improvement over V6, 2x PAL scanline reduction, and up to 94.5 FPS real-time processing.
+
+---
+
+## 4. Universal Hardware Compatibility
+- **URL**: https://surgynex.com/compatibility
+- **Surgical C-Arms**: Siemens Healthineers (Cios Alpha/Select/Flow, Siremobil, Arcadis), GE Healthcare (OEC 9800/9900/One/Elite/Brivo), Philips Healthcare (Veradius, Zenition 50/70, BV Pulsera/Endura), Ziehm Imaging (Vision RFD/R/FD/Solo).
+- **Flat-Panel Detectors**: 11 manufacturers across wired, wireless Wi-Fi, and tethered CsI/GOS detectors.
+- **DICOM & Hospital IT**: DICOM Store SCU, Modality Worklist (MWL C-FIND SCU), Orthanc, OsiriX/Horos, dcm4chee VNA, DICOM Print SCU to dry laser imagers.
+
+---
+
+## 5. Offline Security & Licensing
+- **Zero Cloud**: Every reconstruction, neural pose solver, fluoroscopy pipeline, and robotic kinematic loop runs locally inside the OR.
+- **Ed25519 Node-Locked Cryptography**: Licenses are mathematically verified offline against workstation hardware UUIDs without internet activation servers.

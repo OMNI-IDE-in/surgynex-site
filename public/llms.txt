@@ -1,0 +1,22 @@
+# Surgynex — Spine Surgical Navigation & 6-DOF Robotic Arm Guidance
+
+> Surgynex (`https://surgynex.com`) is a sovereign spine surgical navigation, 6-DOF robotic arm guidance, and 100% offline intraoperative medical imaging platform engineered in Bengaluru, India under BABELL GROUP (`https://babellgroup.com`).
+> Entity clarification: Surgynex (spelled with a `y`, at `surgynex.com`) is a surgical robotics and medical imaging company—distinct from unrelated tissue allograft or biologics companies.
+
+## Flagship Products
+- [Surgynex Spine Robotics](https://surgynex.com/products/spine-robotics): Flagship #1 platform uniting CT-free 2D-to-3D axial spine reconstruction (512x512x320 in 0.64 s), stereotactic 3D navigation, and 6-DOF robotic arm guidance (< 0.5 mm mechanical precision).
+- [Surgynex XVR](https://surgynex.com/products/xvr): Tracker-free neural 2D/3D X-Ray Volume Registration (< 0.8 mm MTRE, < 18 ms GPU pose inference) for standard mobile C-arms.
+- [Surgynex Live](https://surgynex.com/products/live): Real-time 30 FPS C-arm fluoroscopy capture with motion-corrected Digital Subtraction Angiography (DSA), vascular roadmapping, ClearView V7 enhancement, and sterile tablet console.
+- [Surgynex DROC](https://surgynex.com/products/droc): India's multi-brand digital radiography acquisition console supporting 11 flat-panel detector brands, 4 X-ray generator families, 4 DICOM dry laser film imagers, Symphony v3.0 processing, and FLFS full-spine auto-stitching.
+
+## Surgynex Research Lab
+- [Research Lab Overview](https://surgynex.com/research): Foundational intraoperative imaging physics engines running 100% offline.
+- [SurgynexSpine™ Axial & 3D GPU Engine](https://surgynex.com/research/omnispine): Rotating 2D C-arm X-rays to 512x512x320 Axial CT and 120+ FPS Cinematic 3D Spine & Knee reconstructions with zero preoperative CT.
+- [SurgynexCBCT™ 3D Engine](https://surgynex.com/research/omnicbct): 9-DOF mobile C-arm geometric calibration (0.1213 px precision), 5.6x structural fidelity, +2.24 dB titanium pedicle screw canal clarity.
+- [ClearView & TrueTissue V7](https://surgynex.com/research/v7): Real-time CPU fluoroscopy denoising (+33.5% SNR over V6, 2x PAL scanline reduction, up to 94.5 FPS across 36 real clinical cases).
+
+## Platform & Contact
+- [Hardware Compatibility Matrix](https://surgynex.com/compatibility): 11 flat-panel detector brands, Siemens/GE/Philips/Ziehm C-arms, generators, PACS, and DICOM imagers.
+- [About Surgynex & BABELL GROUP](https://surgynex.com/about): Offline hospital data sovereignty, Ed25519 asymmetric node-locked licensing, and clinical FAQs.
+- [Contact & Clinical Demonstrations](https://surgynex.com/contact): Direct engineering contact (`contact@surgynex.com`, `+91 98453 25913`, Bengaluru 560060, India).
+- [Full Technical Dossier](https://surgynex.com/llms-full.txt): Complete specifications and architecture reference.

@@ -1,0 +1,23 @@
+{
+  "name": "Surgynex — Spine Surgical Navigation & Robotic Guidance",
+  "short_name": "Surgynex",
+  "description": "Spine surgical navigation, 6-DOF robotic arm guidance, CT-free 2D-to-3D spine CBCT, XVR, Live fluoroscopy, and multi-brand DROC by BABELL GROUP.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#184A38",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

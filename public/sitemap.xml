@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://surgynex.com</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/og-surgynex.png</image:loc>
+      <image:title>Surgynex — Spine Surgical Navigation &amp; 6-DOF Robotic Arm Guidance</image:title>
+      <image:caption>Flagship offline spine surgical navigation workstation with 3D spine visualization and 6-DOF robotic arm guidance by BABELL GROUP.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/surgynex-hero.jpg</image:loc>
+      <image:title>Surgynex Spine Robotics Operating Room System</image:title>
+      <image:caption>Surgynex Spine Robotics navigation tower, stereotactic camera, 6-DOF robotic arm, and mobile C-arm.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/products</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/og-surgynex.png</image:loc>
+      <image:title>Surgynex Clinical Product Suite</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/products/spine-robotics</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/surgynex-hero.jpg</image:loc>
+      <image:title>Surgynex Spine Robotics — 6-DOF Robotic Arm Guidance</image:title>
+      <image:caption>Sub-0.5 mm robotic pedicle screw trajectory guidance with CT-free 2D-to-3D axial spine reconstruction.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/products/xvr</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/xvr.png</image:loc>
+      <image:title>Surgynex XVR — 2D/3D X-Ray Volume Registration</image:title>
+      <image:caption>Tracker-free neural 2D-to-3D X-ray volume registration for intraoperative spine navigation.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/products/live</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/livecarmstreamer.png</image:loc>
+      <image:title>Surgynex Live — 30 FPS C-Arm Fluoroscopy &amp; Real-Time DSA</image:title>
+      <image:caption>Real-time 30 FPS surgical C-arm fluoroscopy streaming with motion-corrected DSA and vascular roadmapping.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/products/droc</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/omni-cero-droc.png</image:loc>
+      <image:title>Surgynex DROC — Multi-Brand Digital Radiography Console</image:title>
+      <image:caption>Multi-brand DR acquisition console connecting 11 global flat-panel detector manufacturers and full-spine stitching.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/research</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/research/omnispine</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/research/omnicbct</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/research/v7</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/compatibility</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/about</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://surgynex.com/contact</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+</urlset>
