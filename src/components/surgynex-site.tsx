@@ -367,7 +367,7 @@ function SiteFooter() {
                 width={250}
                 height={54}
                 loading="lazy"
-                className="h-9 w-auto"
+                className="h-8 w-auto"
               />
             </a>
             <a
@@ -383,7 +383,22 @@ function SiteFooter() {
                 width={256}
                 height={80}
                 loading="lazy"
-                className="h-9 w-auto"
+                className="h-8 w-auto"
+              />
+            </a>
+            <a
+              href="https://programmerneeds.com/tools/surgynex?utm_source=maker-site&utm_medium=badge&utm_campaign=surgynex"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="inline-block transition-opacity hover:opacity-85"
+            >
+              <img
+                src="https://programmerneeds.com/api/badge/surgynex?v=10"
+                alt="Find Surgynex on ProgrammerNeeds"
+                width={220}
+                height={54}
+                loading="lazy"
+                className="h-8 w-auto"
               />
             </a>
           </div>

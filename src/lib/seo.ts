@@ -28,6 +28,7 @@ export const ORG_SAME_AS: string[] = [
   SITE_URL,
   "https://www.producthunt.com/products/surgynex",
   "https://launchbuff.com/products/surgynex-ikj6rx",
+  "https://programmerneeds.com/tools/surgynex",
 ];
 
 export const SITE_ROUTES = [
