@@ -9,19 +9,19 @@ const KEY = "7f4e9c2a8b1d6e0f3a5c8d2e9b4f1a6c";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const URL_LIST = [
-  `https://${HOST}`,
-  `https://${HOST}/products`,
-  `https://${HOST}/products/spine-robotics`,
-  `https://${HOST}/products/xvr`,
-  `https://${HOST}/products/live`,
-  `https://${HOST}/products/droc`,
-  `https://${HOST}/research`,
-  `https://${HOST}/research/omnispine`,
-  `https://${HOST}/research/omnicbct`,
-  `https://${HOST}/research/v7`,
-  `https://${HOST}/compatibility`,
-  `https://${HOST}/about`,
-  `https://${HOST}/contact`,
+  `https://${HOST}/`,
+  `https://${HOST}/products/`,
+  `https://${HOST}/products/spine-robotics/`,
+  `https://${HOST}/products/xvr/`,
+  `https://${HOST}/products/live/`,
+  `https://${HOST}/products/droc/`,
+  `https://${HOST}/research/`,
+  `https://${HOST}/research/omnispine/`,
+  `https://${HOST}/research/omnicbct/`,
+  `https://${HOST}/research/v7/`,
+  `https://${HOST}/compatibility/`,
+  `https://${HOST}/about/`,
+  `https://${HOST}/contact/`,
 ];
 
 async function submitIndexNow() {

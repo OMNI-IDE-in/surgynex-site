@@ -75,7 +75,7 @@ for (const route of ROUTES) {
   }
 
   const html = readFileSync(htmlPath, "utf8");
-  const expectedCanonical = route === "/" ? SITE_URL : `${SITE_URL}${route}`;
+  const expectedCanonical = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}/`;
 
   // 1. Title check
   const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);

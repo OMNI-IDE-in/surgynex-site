@@ -22,12 +22,12 @@ const ROOT = resolve(process.cwd());
 const PUBLIC_DIR = resolve(ROOT, "public");
 
 describe("Surgynex SEO architecture", () => {
-  it("normalizes canonical URLs cleanly without trailing slashes", () => {
-    expect(canonicalUrl("/")).toBe("https://surgynex.com");
+  it("normalizes canonical URLs cleanly with trailing slashes matching GitHub Pages", () => {
+    expect(canonicalUrl("/")).toBe("https://surgynex.com/");
     expect(canonicalUrl("/products/spine-robotics")).toBe(
-      "https://surgynex.com/products/spine-robotics",
+      "https://surgynex.com/products/spine-robotics/",
     );
-    expect(canonicalUrl("/about/")).toBe("https://surgynex.com/about");
+    expect(canonicalUrl("/about/")).toBe("https://surgynex.com/about/");
   });
 
   it("emits complete OpenGraph, Twitter, canonical, and valid JSON-LD graph", () => {
@@ -44,7 +44,7 @@ describe("Surgynex SEO architecture", () => {
 
     expect(head.links).toContainEqual({
       rel: "canonical",
-      href: "https://surgynex.com/about",
+      href: "https://surgynex.com/about/",
     });
     expect(head.meta).toContainEqual({ property: "og:image", content: DEFAULT_OG_IMAGE });
     expect(head.meta).toContainEqual({ property: "og:site_name", content: "Surgynex" });

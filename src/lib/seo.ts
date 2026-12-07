@@ -69,8 +69,8 @@ export interface PageHeadConfig {
 
 export function canonicalUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  if (normalized === "/") return SITE_URL;
-  return `${SITE_URL}${normalized.replace(/\/+$/, "")}`;
+  if (normalized === "/") return `${SITE_URL}/`;
+  return `${SITE_URL}${normalized.replace(/\/+$/, "")}/`;
 }
 
 export function serializeJsonLd(graph: JsonLdNode[]): string {

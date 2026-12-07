@@ -4,7 +4,7 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://surgynex.com</loc>
+    <loc>https://surgynex.com/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -21,7 +21,7 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/products</loc>
+    <loc>https://surgynex.com/products/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -32,7 +32,7 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/products/spine-robotics</loc>
+    <loc>https://surgynex.com/products/spine-robotics/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -44,7 +44,7 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/products/xvr</loc>
+    <loc>https://surgynex.com/products/xvr/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
@@ -56,7 +56,7 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/products/live</loc>
+    <loc>https://surgynex.com/products/live/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
@@ -68,7 +68,7 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/products/droc</loc>
+    <loc>https://surgynex.com/products/droc/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
@@ -80,49 +80,49 @@
   </url>
 
   <url>
-    <loc>https://surgynex.com/research</loc>
+    <loc>https://surgynex.com/research/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/research/omnispine</loc>
+    <loc>https://surgynex.com/research/omnispine/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/research/omnicbct</loc>
+    <loc>https://surgynex.com/research/omnicbct/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/research/v7</loc>
+    <loc>https://surgynex.com/research/v7/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/compatibility</loc>
+    <loc>https://surgynex.com/compatibility/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/about</loc>
+    <loc>https://surgynex.com/about/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://surgynex.com/contact</loc>
+    <loc>https://surgynex.com/contact/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
