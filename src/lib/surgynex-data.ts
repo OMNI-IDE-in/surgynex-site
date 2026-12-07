@@ -248,10 +248,10 @@ export const surgynexProducts: SurgynexProduct[] = [
     image: liveImg,
     secondaryImage: fluoroRadiographImg,
     badge: "Real-Time 30 FPS Workstation",
-    filename: "Live_Cero_Setup.exe",
+    filename: "Surgynex_Live_Setup.exe",
     fileSize: "~195 MB",
     download:
-      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/Live_Cero_Setup.exe",
+      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/Surgynex_Live_Setup.exe",
     description:
       "Bring any surgical C-arm in your operating suite into the Surgynex ecosystem. Seamless 30 FPS fluoroscopy capture via plug-and-play USB/SDI capture hardware, equipped with real-time Digital Subtraction Angiography (DSA), vascular roadmapping, ClearView V7 enhancement, and a sterile table-side tablet console.",
     short: "Every surgical frame. Enhanced in real time at 30 FPS.",
