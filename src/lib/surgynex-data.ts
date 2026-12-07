@@ -320,10 +320,10 @@ export const surgynexProducts: SurgynexProduct[] = [
     image: drocImg,
     secondaryImage: spineProofImg,
     badge: "India's First Multi-Brand DROC",
-    filename: "OmniCero_DROC_Production_Setup.exe",
+    filename: "Surgynex_DROC_Production_Setup.exe",
     fileSize: "~215 MB",
     download:
-      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/OmniCero_DROC_Production_Setup.exe",
+      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/Surgynex_DROC_Production_Setup.exe",
     description:
       "One unified acquisition platform. A universe of flat-panel detectors. Surgynex DROC connects 11 global flat-panel detector manufacturers, 4 high-frequency X-ray generator series, and 4 DICOM dry laser film imager brands with Symphony™ v3.0 multi-scale metal-halo elimination and FLFS full-spine panoramic auto-stitching.",
     short: "Digital radiography acquisition and full-spine stitching, completely unified.",
