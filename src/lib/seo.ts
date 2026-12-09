@@ -209,7 +209,7 @@ export function productSchema(product: SurgynexProduct, path: string, imageUrl?:
   const schemaTypes =
     product.id === "robotics" || product.id === "xvr"
       ? ["MedicalDevice", "SoftwareApplication"]
-      : ["SoftwareApplication", "Product"];
+      : "SoftwareApplication";
 
   return {
     "@type": schemaTypes,
