@@ -1,46 +1,46 @@
-import surgicalRoomImage from "@/assets/surgynex-hero.jpg";
-import spineVisualImage from "@/assets/surgynex-spine-visual.png";
-import spineCinematicBoneImage from "@/assets/spine-cinematic-bone.png";
-import spinePedicleScrewsImage from "@/assets/spine-pedicle-screws.png";
-import clinicalHeroImage from "@/assets/cero-clinical-hero.jpg";
-import liveImg from "@/assets/livecarmstreamer.png";
-import xvrImg from "@/assets/xvr.png";
-import workstationImg from "@/assets/workstation_ui.png";
-import drocImg from "@/assets/omni-cero-droc.png";
-import spineProofImg from "@/assets/symphony-v3-spine-proof.png";
-import flfsStitchProofImg from "@/assets/flfs-panoramic-stitching-proof.png";
-import ctMprSliceImg from "@/assets/ct_mpr_slice.png";
-import fluoroRadiographImg from "@/assets/fluoro_radiograph.png";
+import surgicalRoomImage from "@/assets/surgynex-hero.webp";
+import spineVisualImage from "@/assets/surgynex-spine-visual.webp";
+import spineCinematicBoneImage from "@/assets/spine-cinematic-bone.webp";
+import spinePedicleScrewsImage from "@/assets/spine-pedicle-screws.webp";
+import clinicalHeroImage from "@/assets/cero-clinical-hero.webp";
+import liveImg from "@/assets/livecarmstreamer.webp";
+import xvrImg from "@/assets/xvr.webp";
+import workstationImg from "@/assets/workstation_ui.webp";
+import drocImg from "@/assets/omni-cero-droc.webp";
+import spineProofImg from "@/assets/symphony-v3-spine-proof.webp";
+import flfsStitchProofImg from "@/assets/flfs-panoramic-stitching-proof.webp";
+import ctMprSliceImg from "@/assets/ct_mpr_slice.webp";
+import fluoroRadiographImg from "@/assets/fluoro_radiograph.webp";
 
 // Research — Axial & 3D GPU Spine/Knee Proofs
-import lumbar512Img from "@/assets/research/omnispine-gpu-lumbar-512.png";
-import lumbarScrewsImg from "@/assets/research/omnispine-gpu-lumbar-screws.png";
-import knee512Img from "@/assets/research/omnispine-gpu-knee-512.png";
-import kneeIvoryImg from "@/assets/research/omnispine-gpu-knee-ivory.png";
+import lumbar512Img from "@/assets/research/omnispine-gpu-lumbar-512.webp";
+import lumbarScrewsImg from "@/assets/research/omnispine-gpu-lumbar-screws.webp";
+import knee512Img from "@/assets/research/omnispine-gpu-knee-512.webp";
+import kneeIvoryImg from "@/assets/research/omnispine-gpu-knee-ivory.webp";
 import lumbar198AxialImg from "@/assets/research/omnispine-lumbar-198-axial.png";
-import siemensAxialImg from "@/assets/research/omnispine-siemens-axial.png";
-import siemens135Img from "@/assets/research/omnispine-siemens-135deg.png";
-import planmeca3dVrtImg from "@/assets/research/omnispine-planmeca-3d-vrt.png";
+import siemensAxialImg from "@/assets/research/omnispine-siemens-axial.webp";
+import siemens135Img from "@/assets/research/omnispine-siemens-135deg.webp";
+import planmeca3dVrtImg from "@/assets/research/omnispine-planmeca-3d-vrt.webp";
 
 // Research — 3D CBCT Cinematic VRT
-import vrtLumbosacral from "@/assets/research/vrt_v2_lumbosacral.png";
-import vrtPureLumbar from "@/assets/research/vrt_v2_pure_lumbar_L1_L5.png";
-import vrtThoracicRibs from "@/assets/research/vrt_v2_thoracic_ribs.png";
-import vrtScrewScout from "@/assets/research/vrt_v2_screw_scout.png";
+import vrtLumbosacral from "@/assets/research/vrt_v2_lumbosacral.webp";
+import vrtPureLumbar from "@/assets/research/vrt_v2_pure_lumbar_L1_L5.webp";
+import vrtThoracicRibs from "@/assets/research/vrt_v2_thoracic_ribs.webp";
+import vrtScrewScout from "@/assets/research/vrt_v2_screw_scout.webp";
 
 // Research — V7 ClearView & TrueTissue Clinical Cohort
-import hold36Raw from "@/assets/research/hold36-raw.jpg";
-import hold36Mono from "@/assets/research/hold36-mono.jpg";
-import hold36Color from "@/assets/research/hold36-color.jpg";
-import hold1Raw from "@/assets/research/hold1-raw.jpg";
-import hold1Mono from "@/assets/research/hold1-mono.jpg";
-import hold1Color from "@/assets/research/hold1-color.jpg";
-import hold17Raw from "@/assets/research/hold17-raw.jpg";
-import hold17Mono from "@/assets/research/hold17-mono.jpg";
-import hold17Color from "@/assets/research/hold17-color.jpg";
-import hold6Raw from "@/assets/research/hold6-raw.jpg";
-import hold6Mono from "@/assets/research/hold6-mono.jpg";
-import hold6Color from "@/assets/research/hold6-color.jpg";
+import hold36Raw from "@/assets/research/hold36-raw.webp";
+import hold36Mono from "@/assets/research/hold36-mono.webp";
+import hold36Color from "@/assets/research/hold36-color.webp";
+import hold1Raw from "@/assets/research/hold1-raw.webp";
+import hold1Mono from "@/assets/research/hold1-mono.webp";
+import hold1Color from "@/assets/research/hold1-color.webp";
+import hold17Raw from "@/assets/research/hold17-raw.webp";
+import hold17Mono from "@/assets/research/hold17-mono.webp";
+import hold17Color from "@/assets/research/hold17-color.webp";
+import hold6Raw from "@/assets/research/hold6-raw.webp";
+import hold6Mono from "@/assets/research/hold6-mono.webp";
+import hold6Color from "@/assets/research/hold6-color.webp";
 
 export {
   surgicalRoomImage,

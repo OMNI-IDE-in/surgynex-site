@@ -12,6 +12,9 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
   },
+  build: {
+    assetsInlineLimit: 16384,
+  },
   resolve: {
     alias: {
       "@": `${process.cwd()}/src`,

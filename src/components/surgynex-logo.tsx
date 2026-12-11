@@ -1,10 +1,13 @@
-import lockupImg from "@/assets/surgynex-lockup.png";
+import lockupImg from "@/assets/surgynex-lockup.webp";
 
 export function SurgynexMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
     <img
       src={lockupImg}
       alt="SURGYNEX"
+      width={640}
+      height={91}
+      decoding="sync"
       className={`${className} object-contain`}
     />
   );
@@ -19,6 +22,9 @@ export function SurgynexBrand() {
       <img
         src={lockupImg}
         alt="SURGYNEX"
+        width={640}
+        height={91}
+        decoding="sync"
         className="h-8 w-auto object-contain sm:h-9"
       />
     </div>

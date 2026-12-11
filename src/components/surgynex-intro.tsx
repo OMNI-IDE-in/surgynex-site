@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import lockupImg from "@/assets/surgynex-lockup.png";
+import lockupImg from "@/assets/surgynex-lockup.webp";
 
 const SESSION_KEY = "surgynexIntroSeen";
 const FALLBACK_UNMOUNT_MS = 1650;
