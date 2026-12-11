@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 
+import { AmbientParticleField } from "@/components/ambient-particle-field";
 import { Button } from "@/components/ui/button";
 import { SurgynexBrand, SurgynexMark } from "@/components/surgynex-logo";
 import { surgynexProducts } from "@/lib/surgynex-data";
@@ -43,13 +44,42 @@ export function SurgynexLayout({ children }: { children: ReactNode }) {
         closeDownloadModal: () => setDownloadOpen(false),
       }}
     >
-      <div id="top" className="min-h-screen flex flex-col bg-background text-foreground">
+      <div id="top" className="min-h-screen flex flex-col bg-white text-[#121317]">
+        <AnnouncementBar />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
         {downloadOpen && <DownloadModal onClose={() => setDownloadOpen(false)} />}
       </div>
     </ModalContext.Provider>
+  );
+}
+
+function AnnouncementBar() {
+  return (
+    <div className="h-9 bg-[#F8F9FA] text-[#121317] border-b border-[#121317]/[0.08] px-3 sm:px-4 flex items-center justify-center">
+      <Link
+        to="/products/spine-robotics"
+        className="mx-auto flex w-full max-w-[1320px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap text-xs sm:text-[12.5px] group"
+      >
+        <span className="inline-flex shrink-0 items-center rounded-full bg-[#121317] px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.06em] text-white">
+          Flagship
+        </span>
+        <span className="truncate text-[11.5px] font-[450] text-[#45474D] sm:hidden">
+          Spine Robotics · Offline 6-DOF
+        </span>
+        <span className="hidden truncate text-[#45474D] sm:inline">
+          Surgynex Spine Robotics · CT-free 2D-to-3D navigation &amp; 6-DOF guidance, 100% offline.
+        </span>
+        <span className="hidden font-medium text-[#121317] group-hover:underline sm:inline">
+          Details
+        </span>
+        <ArrowRight
+          className="size-3 shrink-0 text-[#121317] transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </Link>
+    </div>
   );
 }
 
@@ -65,151 +95,205 @@ function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsDropdown, setProductsDropdown] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { openDownloadModal } = useSurgynexModals();
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="relative mx-auto flex h-17 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link to="/" className="flex items-center gap-3" aria-label="Surgynex home">
-          <SurgynexBrand />
-        </Link>
+    <>
+      <header className="sticky top-0 z-40 h-[56px] sm:h-[60px] border-b border-[#212226]/[0.06] bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between px-4 sm:px-8">
+          <Link to="/" className="flex items-center" aria-label="Surgynex home">
+            <SurgynexBrand />
+          </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
-          <div
-            className="relative"
-            onMouseEnter={() => setProductsDropdown(true)}
-            onMouseLeave={() => setProductsDropdown(false)}
-          >
-            <Link
-              to="/products"
-              className={`inline-flex items-center gap-1 text-sm transition-colors hover:text-foreground py-2 ${
-                pathname.startsWith("/products")
-                  ? "font-medium text-foreground"
-                  : "text-muted-foreground"
-              }`}
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+            <div
+              className="relative"
+              onMouseEnter={() => setProductsDropdown(true)}
+              onMouseLeave={() => setProductsDropdown(false)}
             >
-              Products
-              <ChevronDown className="size-3.5 opacity-70" />
-            </Link>
-
-            {productsDropdown && (
-              <div className="absolute left-0 top-full w-80 pt-1 z-50">
-                <div className="border border-border bg-background p-2 shadow-lg">
-                  {surgynexProducts.map((p) => {
-                    const href =
-                      p.id === "robotics"
-                        ? "/products/spine-robotics"
-                        : p.id === "xvr"
-                          ? "/products/xvr"
-                          : p.id === "live"
-                            ? "/products/live"
-                            : "/products/droc";
-                    return (
-                      <Link
-                        key={p.id}
-                        to={href}
-                        onClick={() => setProductsDropdown(false)}
-                        className="block p-3 transition-colors hover:bg-secondary"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-foreground">
-                            {p.name}
-                          </span>
-                          <span className="text-[10px] font-medium text-primary">
-                            {p.isFlagship ? "Flagship #1" : p.num}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-muted-foreground line-clamp-1">
-                          {p.short}
-                        </p>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {navLinks.slice(1).map((item) => {
-            const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-            return (
               <Link
-                key={item.to}
-                to={item.to}
-                className={`text-sm transition-colors hover:text-foreground ${
-                  active ? "font-medium text-foreground" : "text-muted-foreground"
+                to="/products"
+                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14.5px] font-[450] transition-colors ${
+                  pathname.startsWith("/products")
+                    ? "bg-[#F0F1F5] text-[#121317]"
+                    : "text-[#45474D] hover:bg-[#B7BFD9]/20 hover:text-[#121317]"
                 }`}
               >
-                {item.label}
+                Products
+                <ChevronDown className="size-3.5 opacity-70" />
               </Link>
-            );
-          })}
-        </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Button asChild size="sm" className="rounded-sm px-4">
-            <Link to="/contact">
-              Request a demonstration
-              <ArrowUpRight aria-hidden="true" />
+              {productsDropdown && (
+                <div className="absolute left-0 top-full z-50 w-80 pt-2">
+                  <div className="rounded-[24px] border border-[#212226]/[0.08] bg-white p-2 shadow-xl">
+                    {surgynexProducts.map((p) => {
+                      const href =
+                        p.id === "robotics"
+                          ? "/products/spine-robotics"
+                          : p.id === "xvr"
+                            ? "/products/xvr"
+                            : p.id === "live"
+                              ? "/products/live"
+                              : "/products/droc";
+                      return (
+                        <Link
+                          key={p.id}
+                          to={href}
+                          onClick={() => setProductsDropdown(false)}
+                          className="block rounded-2xl p-3 transition-colors hover:bg-[#F8F9FC]"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[13px] font-medium text-[#121317]">
+                              {p.name}
+                            </span>
+                            <span className="rounded-full bg-[#F0F1F5] px-2 py-0.5 text-[10px] font-medium text-[#45474D]">
+                              {p.isFlagship ? "Flagship #1" : p.num}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs text-[#45474D] line-clamp-1">{p.short}</p>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {navLinks.slice(1).map((item) => {
+              const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`rounded-full px-3.5 py-1.5 text-[14.5px] font-[450] transition-colors ${
+                    active
+                      ? "bg-[#F0F1F5] text-[#121317]"
+                      : "text-[#45474D] hover:bg-[#B7BFD9]/20 hover:text-[#121317]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <button
+              type="button"
+              onClick={openDownloadModal}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-4 text-[13.5px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0] cursor-pointer"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              Installers
+            </button>
+            <Link
+              to="/contact"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#121317] px-5 text-[13.5px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
+            >
+              Request a demo
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
-          </Button>
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex size-9 items-center justify-center rounded-full bg-[#F0F1F5] text-[#121317] transition-colors hover:bg-[#E6EAF0] lg:hidden cursor-pointer"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          >
+            {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+          </button>
         </div>
+      </header>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="lg:hidden"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
+      {/* Full-Viewport Opaque Portal Mobile Drawer */}
+      {menuOpen ? (
+        <div className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+          <div className="flex h-[60px] shrink-0 items-center justify-between border-b border-[#212226]/[0.06] px-5">
+            <Link to="/" onClick={closeMenu} className="flex items-center" aria-label="Surgynex home">
+              <SurgynexBrand />
+            </Link>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close navigation"
+              className="inline-flex size-9 items-center justify-center rounded-full bg-[#F0F1F5] text-[#121317] cursor-pointer"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </div>
 
-        {menuOpen ? (
           <nav
             aria-label="Mobile navigation"
-            className="fixed inset-x-0 top-[4.25rem] bottom-0 z-50 flex flex-col justify-between overflow-y-auto bg-background px-6 py-8 lg:hidden"
+            className="flex flex-1 flex-col justify-between overflow-y-auto px-6 py-8"
           >
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={closeMenu}
-                  className="border-b border-border/60 pb-3 text-lg font-medium text-foreground"
+                  className="flex items-center justify-between border-b border-[#212226]/[0.06] py-4 font-display text-[22px] font-[450] text-[#121317]"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowRight className="size-4 text-[#6B7280]" aria-hidden="true" />
                 </Link>
               ))}
-              <Button asChild size="lg" className="mt-2 h-12 w-full rounded-sm">
-                <Link to="/contact" onClick={closeMenu}>
+
+              <div className="mt-6 flex flex-col gap-3">
+                <Link
+                  to="/contact"
+                  onClick={closeMenu}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15.5px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
+                >
                   Request a demonstration
-                  <ArrowUpRight aria-hidden="true" />
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>
-              </Button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    openDownloadModal();
+                  }}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-7 text-[15.5px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0] cursor-pointer"
+                >
+                  <Download className="size-4" aria-hidden="true" />
+                  Workstation Installers
+                </button>
+              </div>
             </div>
-            <div className="mt-8 border-t border-border pt-6 text-xs text-muted-foreground space-y-1.5">
-              <p className="font-semibold uppercase tracking-wider text-primary">
+
+            <div className="mt-10 border-t border-[#212226]/[0.06] pt-6 text-xs text-[#6B7280] space-y-1.5">
+              <p className="font-medium uppercase tracking-[0.08em] text-[#121317]">
                 Surgynex · BABELL GROUP
               </p>
               <p>
-                <a href="mailto:contact@surgynex.com" className="hover:text-foreground">
+                <a href="mailto:contact@surgynex.com" className="hover:text-[#121317]">
                   contact@surgynex.com
                 </a>{" "}
                 ·{" "}
-                <a href="tel:+919845325913" className="hover:text-foreground">
+                <a href="tel:+919845325913" className="hover:text-[#121317]">
                   +91 98453 25913
                 </a>
               </p>
               <p>Bengaluru 560060, Karnataka, India</p>
             </div>
           </nav>
-        ) : null}
-      </div>
-    </header>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -217,141 +301,154 @@ function SiteFooter() {
   const { openDownloadModal } = useSurgynexModals();
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 pb-12 border-b border-border md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-3">
+    <footer className="border-t border-[#212226]/[0.06] bg-white">
+      <div className="mx-auto max-w-[1320px] px-6 pt-16 pb-10 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 pb-12 border-b border-[#212226]/[0.06] md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
             <Link to="/" className="inline-block">
               <SurgynexBrand />
             </Link>
-            <p className="text-xs leading-relaxed text-muted-foreground max-w-xs">
-              Spine surgical navigation with robotic arm guidance, 3D XVR registration, 30 FPS
-              live fluoroscopy, and multi-brand digital radiography. Engineered in Bengaluru,
+            <p className="text-[14px] leading-relaxed text-[#45474D] max-w-xs">
+              Spine surgical navigation with 6-DOF robotic arm guidance, 3D XVR registration, 30
+              FPS live fluoroscopy, and multi-brand digital radiography. Engineered in Bengaluru,
               India under BABELL GROUP.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Products
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              <li>
-                <Link
-                  to="/products/spine-robotics"
-                  className="transition-colors hover:text-foreground"
-                >
-                  Surgynex Spine Robotics (#1)
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/xvr" className="transition-colors hover:text-foreground">
-                  Surgynex XVR Navigation
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/live" className="transition-colors hover:text-foreground">
-                  Surgynex Live Fluoroscopy
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/droc" className="transition-colors hover:text-foreground">
-                  Surgynex DROC Acquisition
-                </Link>
-              </li>
-              <li className="pt-1">
-                <button
-                  type="button"
-                  onClick={openDownloadModal}
-                  className="text-xs font-semibold text-primary hover:underline cursor-pointer"
-                >
-                  Download Workstation Installers &rarr;
-                </button>
-              </li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-8 lg:col-span-8">
+            <div>
+              <h3 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#121317]">
+                Products
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
+                <li>
+                  <Link
+                    to="/products/spine-robotics"
+                    className="transition-colors hover:text-[#121317]"
+                  >
+                    Spine Robotics (#1)
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products/xvr" className="transition-colors hover:text-[#121317]">
+                    Surgynex XVR
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products/live" className="transition-colors hover:text-[#121317]">
+                    Surgynex Live
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/products/droc" className="transition-colors hover:text-[#121317]">
+                    Surgynex DROC
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Research &amp; Platform
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              <li>
-                <Link
-                  to="/research/omnispine"
-                  className="transition-colors hover:text-foreground"
-                >
-                  SurgynexSpine™ Axial 3D Engine
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/research/omnicbct"
-                  className="transition-colors hover:text-foreground"
-                >
-                  SurgynexCBCT™ 3D Spine Engine
-                </Link>
-              </li>
-              <li>
-                <Link to="/research/v7" className="transition-colors hover:text-foreground">
-                  ClearView &amp; TrueTissue V7
-                </Link>
-              </li>
-              <li>
-                <Link to="/compatibility" className="transition-colors hover:text-foreground">
-                  Hardware Compatibility
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="transition-colors hover:text-foreground">
-                  About Surgynex
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div>
+              <h3 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#121317]">
+                Research Lab
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
+                <li>
+                  <Link
+                    to="/research/omnispine"
+                    className="transition-colors hover:text-[#121317]"
+                  >
+                    SurgynexSpine™ Axial
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/research/omnicbct" className="transition-colors hover:text-[#121317]">
+                    SurgynexCBCT™ 3D
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/research/v7" className="transition-colors hover:text-[#121317]">
+                    ClearView V7
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/compatibility" className="transition-colors hover:text-[#121317]">
+                    Compatibility Matrix
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="mailto:contact@surgynex.com"
-                  className="transition-colors hover:text-foreground"
-                >
-                  contact@surgynex.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+919845325913"
-                  className="transition-colors hover:text-foreground"
-                >
-                  +91 98453 25913
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://babellgroup.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition-colors hover:text-foreground"
-                >
-                  BABELL GROUP
-                </a>
-              </li>
-              <li className="text-xs text-muted-foreground pt-1">
-                B-Block, Devgere, Kumbalagodu, Kengeri
-                <br />
-                Bengaluru 560060, Karnataka, India
-              </li>
-            </ul>
+            <div>
+              <h3 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#121317]">
+                Workstations
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={openDownloadModal}
+                    className="text-left transition-colors hover:text-[#121317] cursor-pointer"
+                  >
+                    Download Installers
+                  </button>
+                </li>
+                <li>
+                  <Link to="/contact" className="transition-colors hover:text-[#121317]">
+                    Request Demonstration
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="transition-colors hover:text-[#121317]">
+                    About Surgynex
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#121317]">
+                Contact
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
+                <li>
+                  <a
+                    href="mailto:contact@surgynex.com"
+                    className="whitespace-nowrap text-[12.5px] sm:text-[14px] transition-colors hover:text-[#121317]"
+                  >
+                    contact@surgynex.com
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+919845325913"
+                    className="transition-colors hover:text-[#121317]"
+                  >
+                    +91 98453 25913
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://babellgroup.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors hover:text-[#121317]"
+                  >
+                    BABELL GROUP
+                  </a>
+                </li>
+                <li className="pt-1 text-xs text-[#6B7280]">
+                  B-Block, Devgere, Kumbalagodu, Kengeri
+                  <br />
+                  Bengaluru 560060, Karnataka, India
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        {/* Preserved Verified Launch Badges Row */}
+        <div className="flex flex-col gap-4 border-b border-[#212226]/[0.06] py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280]">
             Featured &amp; Verified Launches
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -404,10 +501,36 @@ function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        {/* Monumental Edge-to-Edge Vector Wordmark (Descender-Safe ViewBox) */}
+        <svg
+          viewBox="0 0 1200 220"
+          className="my-6 w-full h-auto select-none sm:my-10"
+          aria-hidden="true"
+        >
+          <text
+            x="600"
+            y="170"
+            textAnchor="middle"
+            fill="#121317"
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "194px",
+              fontWeight: 450,
+              letterSpacing: "-5px",
+              fontVariationSettings: '"wdth" 100, "opsz" 144',
+            }}
+          >
+            SURGYNEX
+          </text>
+        </svg>
+
+        <div className="flex flex-col gap-4 border-t border-[#212226]/[0.06] pt-6 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} SURGYNEX · A BABELL GROUP Company.</p>
           <p>Spine surgical navigation with robotic arm guidance.</p>
-          <a href="#top" className="transition-colors hover:text-foreground">
+          <a
+            href="#top"
+            className="inline-flex w-fit items-center rounded-full bg-[#F0F1F5] px-3.5 py-1 text-[12px] font-medium text-[#121317] transition-colors hover:bg-[#E6EAF0]"
+          >
             Back to top
           </a>
         </div>
@@ -418,25 +541,44 @@ function SiteFooter() {
 
 export function ContactBand() {
   return (
-    <section className="bg-primary text-primary-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 sm:flex-row sm:items-end sm:justify-between lg:px-10 lg:py-20">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase text-primary-foreground/75">
-            Surgynex · Spine navigation
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-tight sm:text-5xl">
-            A new perspective on spine navigation.
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/80">
-            Connect with our team to explore the platform and its operating-room workflow.
-          </p>
+    <section className="bg-white px-4 py-12 sm:px-8 sm:py-20">
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden rounded-[24px] bg-[#0B0C10] px-7 py-14 sm:rounded-[36px] sm:px-14 sm:py-20 lg:px-20 lg:py-24">
+        <AmbientParticleField theme="dark" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-96 rounded-full bg-[#3279F9]/20 opacity-35 blur-3xl"
+        />
+
+        <div className="relative z-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#9CA3AF]">
+              Surgynex · Spine Robotics
+            </p>
+            <h2 className="mt-4 font-display-section text-[32px] leading-[1.06] text-white sm:text-[46px] lg:text-[54px]">
+              Bring sub-millimeter spine robotics to your operating room.
+            </h2>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#9CA3AF] sm:text-[17.5px]">
+              Schedule a live clinical demonstration, test C-arm &amp; detector compatibility, or
+              evaluate our 100% offline workstation suite.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-[450] text-[#121317] transition-colors hover:bg-[#F0F1F5]"
+            >
+              Request a demonstration
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/compatibility"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#B7BFD9]/20 px-7 text-[15px] font-[450] text-white backdrop-blur-md transition-colors hover:bg-[#B7BFD9]/30"
+            >
+              Compatibility matrix
+            </Link>
+          </div>
         </div>
-        <Button asChild size="lg" variant="secondary" className="h-12 rounded-sm px-6">
-          <Link to="/contact">
-            Speak with our team
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
       </div>
     </section>
   );
@@ -485,53 +627,50 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-xs p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90svh] w-full max-w-xl flex-col overflow-hidden border border-border bg-background shadow-xl"
+        className="relative flex max-h-[90svh] w-full max-w-xl flex-col overflow-hidden rounded-t-[28px] border border-[#212226]/[0.08] bg-white shadow-2xl sm:rounded-[28px]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky Modal Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-border bg-background px-5 py-4 sm:px-8 sm:py-6">
+        <div className="flex items-start justify-between gap-4 border-b border-[#212226]/[0.06] bg-white px-6 py-5 sm:px-8 sm:py-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B7280]">
               Official Workstation Releases
             </p>
-            <h3 className="mt-1 font-display text-2xl font-medium text-foreground sm:text-3xl">
+            <h3 className="mt-1 font-display-section text-2xl text-[#121317] sm:text-3xl">
               Surgynex Software Suite
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-muted-foreground hover:text-foreground cursor-pointer"
+            className="inline-flex size-9 items-center justify-center rounded-full bg-[#F0F1F5] text-[#121317] transition-colors hover:bg-[#E6EAF0] cursor-pointer"
             aria-label="Close modal"
           >
-            <X className="size-5" />
+            <X className="size-4" />
           </button>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6">
-          <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+        <div className="flex-1 overflow-y-auto px-6 py-5 sm:px-8 sm:py-6">
+          <p className="text-xs leading-relaxed text-[#45474D] sm:text-sm">
             Self-contained offline Windows 10/11 64-bit installers with Ed25519 node-locked
             licensing.
           </p>
 
-          {/* Big-Tech Mobile / Non-Desktop Notice */}
           {isMobile && (
-            <div className="mt-4 border border-primary/25 bg-secondary/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            <div className="mt-4 rounded-2xl border border-[#212226]/[0.08] bg-[#F8F9FC] p-4">
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#121317]">
                 <Laptop className="size-4 shrink-0" />
                 <span>Desktop or Laptop Required</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#45474D]">
                 Surgynex installers run on Windows 10/11 64-bit laptops and hospital PC
                 workstations. Send the download links to your computer to install.
               </p>
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                <Button asChild size="sm" className="w-full rounded-sm sm:w-auto">
+                <Button asChild size="sm" className="w-full rounded-full sm:w-auto">
                   <a href={emailHref}>
                     <Mail className="size-3.5" />
                     Email links to my computer
@@ -539,14 +678,14 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
                   onClick={copyLinks}
-                  className="w-full rounded-sm sm:w-auto"
+                  className="w-full rounded-full sm:w-auto"
                 >
                   {copied ? (
                     <>
-                      <Check className="size-3.5 text-primary" /> Copied all links
+                      <Check className="size-3.5 text-[#216E39]" /> Copied all links
                     </>
                   ) : (
                     <>
@@ -562,25 +701,25 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
             {surgynexProducts.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-col justify-between gap-3 border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#212226]/[0.06] bg-[#F8F9FC] p-4 sm:flex-row sm:items-center sm:gap-4"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-foreground">{p.name}</span>
-                    <span className="bg-secondary px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="text-sm font-medium text-[#121317]">{p.name}</span>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#45474D] border border-[#212226]/[0.06]">
                       {p.badge}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">{p.subtitle}</p>
+                  <p className="mt-1 text-xs text-[#45474D]">{p.subtitle}</p>
                   {p.filename && (
-                    <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">
+                    <p className="mt-1 break-all font-mono text-[11px] text-[#6B7280]">
                       {p.filename} · {p.fileSize}
                     </p>
                   )}
                 </div>
 
                 {p.download ? (
-                  <Button asChild size="sm" className="w-full shrink-0 rounded-sm sm:w-auto">
+                  <Button asChild size="sm" className="w-full shrink-0 rounded-full sm:w-auto">
                     <a href={p.download} download>
                       <Download className="size-3.5" />
                       Download
@@ -589,9 +728,9 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
                 ) : (
                   <Button
                     asChild
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
-                    className="w-full shrink-0 rounded-sm sm:w-auto"
+                    className="w-full shrink-0 rounded-full sm:w-auto"
                   >
                     <Link to="/contact" onClick={onClose}>
                       Request Demo
@@ -604,16 +743,15 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
           </div>
         </div>
 
-        {/* Sticky Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background px-5 py-3.5 text-xs text-muted-foreground sm:px-8 sm:py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#212226]/[0.06] bg-white px-6 py-3.5 text-xs text-[#6B7280] sm:px-8 sm:py-4">
           <button
             type="button"
             onClick={copyLinks}
-            className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F1F5] px-3.5 py-1.5 font-medium text-[#121317] hover:bg-[#E6EAF0] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="size-3.5 text-primary" /> Copied installer links
+                <Check className="size-3.5 text-[#216E39]" /> Copied installer links
               </>
             ) : (
               <>

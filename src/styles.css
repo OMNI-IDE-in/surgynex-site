@@ -5,16 +5,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-4xl: 2.25rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -35,63 +38,42 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-gold: var(--gold);
   --color-obsidian: var(--obsidian);
+  --color-clinical: var(--clinical-green);
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.985 0.007 88);
-  --foreground: oklch(0.195 0.025 158);
-  --card: oklch(0.996 0.004 88);
-  --card-foreground: oklch(0.195 0.025 158);
-  --popover: oklch(0.996 0.004 88);
-  --popover-foreground: oklch(0.195 0.025 158);
-  --primary: oklch(0.335 0.072 158);
-  --primary-foreground: oklch(0.985 0.007 88);
-  --secondary: oklch(0.955 0.012 88);
-  --secondary-foreground: oklch(0.225 0.025 158);
-  --muted: oklch(0.946 0.01 88);
-  --muted-foreground: oklch(0.46 0.02 158);
-  --accent: oklch(0.86 0.065 82);
-  --accent-foreground: oklch(0.21 0.025 158);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.885 0.012 88);
-  --input: oklch(0.885 0.012 88);
-  --ring: oklch(0.52 0.07 158);
-  --gold: oklch(0.75 0.095 82);
-  --obsidian: oklch(0.175 0.024 158);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.175 0.024 158);
-  --foreground: oklch(0.965 0.008 88);
-  --card: oklch(0.22 0.024 158);
-  --card-foreground: oklch(0.965 0.008 88);
-  --popover: oklch(0.22 0.024 158);
-  --popover-foreground: oklch(0.965 0.008 88);
-  --primary: oklch(0.75 0.095 82);
-  --primary-foreground: oklch(0.175 0.024 158);
-  --secondary: oklch(0.26 0.024 158);
-  --secondary-foreground: oklch(0.965 0.008 88);
-  --muted: oklch(0.26 0.024 158);
-  --muted-foreground: oklch(0.72 0.02 145);
-  --accent: oklch(0.41 0.04 84);
-  --accent-foreground: oklch(0.965 0.008 88);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.75 0.095 82);
-  --gold: oklch(0.78 0.095 82);
-  --obsidian: oklch(0.14 0.02 158);
+  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #121317;
+  --card: #ffffff;
+  --card-foreground: #121317;
+  --popover: #ffffff;
+  --popover-foreground: #121317;
+  --primary: #121317;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f9fc;
+  --secondary-foreground: #121317;
+  --muted: #f0f1f5;
+  --muted-foreground: #45474d;
+  --accent: #f0f1f5;
+  --accent-foreground: #121317;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(33, 34, 38, 0.08);
+  --input: rgba(33, 34, 38, 0.12);
+  --ring: #3279f9;
+  --obsidian: #0b0c10;
+  --clinical-green: #216e39;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -100,42 +82,34 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-
-  html {
-    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: oklch(0.335 0.072 158);
-    color: oklch(0.985 0.007 88);
+    background-color: #121317;
+    color: #ffffff;
   }
 }
 
-/* Bespoke Luxury Hairlines & Metallic Gradients */
-.luxury-gold-text {
-  background: linear-gradient(135deg, #EAD6A3 0%, #C8A461 48%, #9E7B3B 78%, #E4CA8E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Antigravity Optical Display Scale (Weight 450 + Tight Negative Tracking) */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-variation-settings: "wdth" 100, "opsz" 72;
 }
 
-.luxury-gold-border {
-  border-color: rgba(200, 164, 97, 0.35);
+.font-display-hero {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 100, "opsz" 144;
 }
 
-.luxury-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(22, 56, 44, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 56, 44, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.luxury-obsidian-grid {
-  background-image:
-    linear-gradient(to right, rgba(200, 164, 97, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 164, 97, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
+.font-display-section {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 100, "opsz" 72;
 }
 
 /* ==========================================================================
@@ -172,7 +146,7 @@ html.intro-seen .sgx-preloader {
   transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  background-image: linear-gradient(160deg, #fbf9f5 0%, #faf7f2 60%, #ede7db 100%);
+  background-image: linear-gradient(160deg, #ffffff 0%, #f8f9fc 65%, #f0f1f5 100%);
   background-size: 100% 100vh;
   background-size: 100% 100dvh;
   background-repeat: no-repeat;
@@ -247,8 +221,8 @@ html.intro-seen .sgx-preloader {
   background: linear-gradient(
     90deg,
     transparent,
-    #00a8f3 22%,
-    #184a38 78%,
+    #00a8f3 25%,
+    #121317 75%,
     transparent
   );
   transform: scaleX(0);
@@ -264,10 +238,10 @@ html.intro-seen .sgx-preloader {
 .sgx-preloader__sub {
   margin-top: 14px;
   font-size: clamp(9.5px, 2.3vw, 11px);
-  font-weight: 600;
-  letter-spacing: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #4b5563;
+  color: #45474d;
   text-align: center;
   opacity: 0;
   transform: translate3d(0, 6px, 0);
@@ -286,4 +260,3 @@ html.intro-seen .sgx-preloader {
     display: none !important;
   }
 }
-

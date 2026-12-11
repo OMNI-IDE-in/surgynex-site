@@ -70,28 +70,32 @@ function ResearchOmniCbctPage() {
 
   return (
     <>
-      <section className="border-b border-border bg-secondary/50">
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+      <section className="border-b border-[#121317]/[0.08] bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-16 sm:px-8 lg:px-12 lg:pt-36 lg:pb-24">
           <Link
             to="/research"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F1F5] px-3.5 py-1.5 text-xs font-medium text-[#45474D] transition-colors hover:text-[#121317]"
           >
             <ArrowLeft className="size-3.5" />
             Back to Research Lab
           </Link>
-          <p className="mt-6 text-xs font-semibold uppercase text-primary">
+          <p className="mt-6 text-xs font-medium uppercase tracking-[0.08em] text-[#216E39]">
             Surgynex Research Lab · BABELL GROUP
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-5xl font-medium leading-tight text-foreground sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl font-display-section text-[clamp(2.35rem,5vw,4.25rem)] font-[450] leading-[1.04] tracking-[-0.03em] text-[#121317]">
             SurgynexCBCT™ 3D Spine Engine.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#45474D] sm:text-lg">
             Drop-in 3D reconstruction software unlocking crisp 1.11 mm isotropic 3D spine CT
             volumes and 3D Cinematic VRT directly from existing motorized mobile C-arm
             hardware—with 9-DOF multi-axis sag compensation and titanium screw artifact clearance.
           </p>
           <div className="mt-8">
-            <Button asChild size="lg" className="h-12 rounded-sm px-6">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 rounded-full bg-[#121317] px-6 text-white hover:bg-[#1E2026]"
+            >
               <Link to="/contact" search={{ product: "SurgynexCBCT 3D Engine Evaluation" }}>
                 Request 48-Hour Blind OEM Proof
                 <ArrowUpRight className="size-4" />
@@ -101,12 +105,12 @@ function ResearchOmniCbctPage() {
         </div>
       </section>
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="border border-border bg-card p-6 sm:p-10">
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+          <div className="rounded-[28px] border border-[#121317]/[0.08] bg-[#F8F9FC] p-6 sm:p-10">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-black">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-[#121317]/[0.08] bg-[#0B0C10]">
                   <img
                     src={activeRender.image}
                     alt={activeRender.title}
@@ -116,32 +120,32 @@ function ResearchOmniCbctPage() {
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <p className="text-xs font-semibold uppercase text-primary">
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#216E39]">
                   {activeRender.region}
                 </p>
-                <h2 className="font-display text-3xl font-medium text-foreground">
+                <h2 className="font-display-section text-2xl font-[450] tracking-[-0.02em] text-[#121317] sm:text-3xl">
                   {activeRender.title}
                 </h2>
-                <div className="inline-block bg-secondary px-3 py-1.5 text-xs font-semibold text-primary">
+                <div className="inline-block rounded-full bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[#216E39] border border-[#121317]/[0.08]">
                   {activeRender.metrics}
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-relaxed text-[#45474D]">
                   {activeRender.summary}
                 </p>
-                <div className="space-y-2 border-t border-border pt-4 text-xs text-foreground">
+                <div className="space-y-2.5 border-t border-[#121317]/[0.08] pt-4 text-xs text-[#121317]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-primary shrink-0" />
+                    <CheckCircle2 className="size-4 text-[#216E39] shrink-0" />
                     <span>144×144×144 isotropic volume @ 1.11 mm voxel spacing</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-primary shrink-0" />
+                    <CheckCircle2 className="size-4 text-[#216E39] shrink-0" />
                     <span>Standard DICOM CT export with calibrated Hounsfield Units</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-8 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#121317]/[0.08] pt-8 lg:grid-cols-4">
               {SURGYNEX_CBCT_RENDERS.map((item) => {
                 const active = item.id === activeRender.id;
                 return (
@@ -149,24 +153,24 @@ function ResearchOmniCbctPage() {
                     key={item.id}
                     type="button"
                     onClick={() => setSelectedId(item.id)}
-                    className={`border text-left transition-all cursor-pointer ${
+                    className={`overflow-hidden rounded-[20px] border text-left transition-all cursor-pointer ${
                       active
-                        ? "border-primary ring-1 ring-primary bg-background"
-                        : "border-border bg-background hover:border-primary/40"
+                        ? "border-[#121317] ring-1 ring-[#121317] bg-white shadow-sm"
+                        : "border-[#121317]/[0.08] bg-white hover:border-[#121317]/30"
                     }`}
                   >
-                    <div className="aspect-[4/3] bg-black overflow-hidden">
+                    <div className="aspect-[4/3] bg-[#0B0C10] overflow-hidden">
                       <img
                         src={item.image}
                         alt={item.title}
                         className="h-full w-full object-contain"
                       />
                     </div>
-                    <div className="p-3">
-                      <div className="text-[10px] font-semibold uppercase text-primary">
+                    <div className="p-3.5">
+                      <div className="text-[10px] font-medium uppercase tracking-[0.06em] text-[#216E39]">
                         {item.region}
                       </div>
-                      <div className="mt-0.5 text-xs font-medium text-foreground line-clamp-1">
+                      <div className="mt-1 text-xs font-medium text-[#121317] line-clamp-1">
                         {item.title}
                       </div>
                     </div>
@@ -177,30 +181,30 @@ function ResearchOmniCbctPage() {
           </div>
 
           <div className="mt-20">
-            <p className="text-xs font-semibold uppercase text-primary">
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#216E39]">
               Degraded Hardware Resilience
             </p>
-            <h2 className="mt-3 font-display text-4xl font-medium text-foreground">
+            <h2 className="mt-3 font-display-section text-[clamp(1.85rem,3.5vw,2.75rem)] font-[450] tracking-[-0.025em] text-[#121317]">
               5-Scenario Clinical Stress-Test Scorecard
             </h2>
 
-            <div className="mt-8 overflow-x-auto border border-border">
+            <div className="mt-8 overflow-x-auto rounded-[24px] border border-[#121317]/[0.08] bg-white">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-secondary text-xs font-semibold uppercase text-muted-foreground">
-                    <th className="py-3.5 px-5">Extreme Hardware Stress Case</th>
-                    <th className="py-3.5 px-5">Standard / Baseline</th>
-                    <th className="py-3.5 px-5">SurgynexCBCT™ Peak</th>
-                    <th className="py-3.5 px-5">Verified Outcome</th>
+                  <tr className="border-b border-[#121317]/[0.08] bg-[#F8F9FC] text-xs font-medium uppercase tracking-[0.06em] text-[#6C6F78]">
+                    <th className="py-4 px-5">Extreme Hardware Stress Case</th>
+                    <th className="py-4 px-5">Standard / Baseline</th>
+                    <th className="py-4 px-5">SurgynexCBCT™ Peak</th>
+                    <th className="py-4 px-5">Verified Outcome</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border bg-background">
+                <tbody className="divide-y divide-[#121317]/[0.08] bg-white">
                   {SURGYNEX_CBCT_SCORECARD.map((row) => (
                     <tr key={row.scenario}>
-                      <td className="py-4 px-5 font-medium text-foreground">{row.scenario}</td>
-                      <td className="py-4 px-5 text-muted-foreground">{row.baseline}</td>
-                      <td className="py-4 px-5 font-medium text-foreground">{row.peak}</td>
-                      <td className="py-4 px-5 font-semibold text-primary">{row.outcome}</td>
+                      <td className="py-4 px-5 font-medium text-[#121317]">{row.scenario}</td>
+                      <td className="py-4 px-5 text-[#45474D]">{row.baseline}</td>
+                      <td className="py-4 px-5 font-medium text-[#121317]">{row.peak}</td>
+                      <td className="py-4 px-5 font-medium text-[#216E39]">{row.outcome}</td>
                     </tr>
                   ))}
                 </tbody>
