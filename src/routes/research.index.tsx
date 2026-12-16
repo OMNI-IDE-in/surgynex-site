@@ -100,7 +100,7 @@ function ResearchHubPage() {
             <article className="flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#121317]/[0.08] bg-[#F8F9FC]">
               <div>
                 <Link
-                  to="/research/omnispine"
+                  to="/research/omnispine/"
                   className="block aspect-[4/3] overflow-hidden bg-[#0B0C10]"
                 >
                   <img
@@ -143,7 +143,7 @@ function ResearchHubPage() {
 
               <div className="border-t border-[#121317]/[0.08] bg-white/60 px-7 py-4 sm:px-8">
                 <Link
-                  to="/research/omnispine"
+                  to="/research/omnispine/"
                   className="inline-flex items-center gap-2 rounded-full bg-[#121317] px-4 py-2 text-xs font-[480] text-white transition-all hover:bg-[#1E2026]"
                 >
                   Explore SurgynexSpine™ Proofs
@@ -156,7 +156,7 @@ function ResearchHubPage() {
             <article className="flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#121317]/[0.08] bg-[#F8F9FC]">
               <div>
                 <Link
-                  to="/research/omnicbct"
+                  to="/research/omnicbct/"
                   className="block aspect-[4/3] overflow-hidden bg-[#0B0C10]"
                 >
                   <img
@@ -199,7 +199,7 @@ function ResearchHubPage() {
 
               <div className="border-t border-[#121317]/[0.08] bg-white/60 px-7 py-4 sm:px-8">
                 <Link
-                  to="/research/omnicbct"
+                  to="/research/omnicbct/"
                   className="inline-flex items-center gap-2 rounded-full bg-[#121317] px-4 py-2 text-xs font-[480] text-white transition-all hover:bg-[#1E2026]"
                 >
                   Explore SurgynexCBCT™ 3D
@@ -211,7 +211,7 @@ function ResearchHubPage() {
             {/* Program 03 */}
             <article className="flex flex-col justify-between overflow-hidden rounded-[28px] border border-[#121317]/[0.08] bg-[#F8F9FC]">
               <div>
-                <Link to="/research/v7" className="block aspect-[4/3] overflow-hidden bg-[#0B0C10]">
+                <Link to="/research/v7/" className="block aspect-[4/3] overflow-hidden bg-[#0B0C10]">
                   <img
                     src={SURGYNEX_V7_CASES[0]!.mono}
                     alt="ClearView V7 Lumbar Spine Fluoroscopy"
@@ -250,7 +250,7 @@ function ResearchHubPage() {
 
               <div className="border-t border-[#121317]/[0.08] bg-white/60 px-7 py-4 sm:px-8">
                 <Link
-                  to="/research/v7"
+                  to="/research/v7/"
                   className="inline-flex items-center gap-2 rounded-full bg-[#121317] px-4 py-2 text-xs font-[480] text-white transition-all hover:bg-[#1E2026]"
                 >
                   Inspect 4-Case Interactive Showcase

@@ -73,7 +73,7 @@ function ResearchOmniCbctPage() {
       <section className="border-b border-[#121317]/[0.08] bg-white">
         <div className="mx-auto max-w-[1440px] px-5 pt-28 pb-16 sm:px-8 lg:px-12 lg:pt-36 lg:pb-24">
           <Link
-            to="/research"
+            to="/research/"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F1F5] px-3.5 py-1.5 text-xs font-medium text-[#45474D] transition-colors hover:text-[#121317]"
           >
             <ArrowLeft className="size-3.5" />
@@ -96,7 +96,10 @@ function ResearchOmniCbctPage() {
               size="lg"
               className="h-12 rounded-full bg-[#121317] px-6 text-white hover:bg-[#1E2026]"
             >
-              <Link to="/contact" search={{ product: "SurgynexCBCT 3D Engine Evaluation" }}>
+              <Link
+                to="/contact/"
+                hash={`product=${encodeURIComponent("SurgynexCBCT 3D Engine Evaluation")}`}
+              >
                 Request 48-Hour Blind OEM Proof
                 <ArrowUpRight className="size-4" />
               </Link>

@@ -29,7 +29,7 @@ export function ProductDetailPage({ product }: { product: SurgynexProduct }) {
       <section className="border-b border-[#212226]/[0.06] bg-white">
         <div className="mx-auto max-w-[1240px] px-6 py-16 lg:px-10 lg:py-24">
           <Link
-            to="/products"
+            to="/products/"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F1F5] px-4 py-1.5 text-xs font-medium text-[#121317] transition-colors hover:bg-[#E6EAF0]"
           >
             <ArrowLeft className="size-3.5" />
@@ -53,8 +53,8 @@ export function ProductDetailPage({ product }: { product: SurgynexProduct }) {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  to="/contact"
-                  search={{ product: product.name }}
+                  to="/contact/"
+                  hash={`product=${encodeURIComponent(product.name)}`}
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
                 >
                   Request a demonstration
@@ -220,7 +220,7 @@ export function ProductDetailPage({ product }: { product: SurgynexProduct }) {
                   Translucent 3D lumbar pedicle screw trajectory planning from 2D C-arm X-rays
                 </span>
                 <Link
-                  to="/research/omnispine"
+                  to="/research/omnispine/"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F1F5] px-4 py-1.5 font-medium text-[#121317] transition-colors hover:bg-[#E6EAF0]"
                 >
                   Inspect SurgynexSpine™ 3D Proofs <ArrowRight className="size-3.5" />

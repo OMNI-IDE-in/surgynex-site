@@ -103,7 +103,7 @@ const STUDIO_TABS = [
       { value: "0.64 s", label: "512³ Axial GPU Rebuild" },
       { value: "Zero CT", label: "Pre-Op Scan Eliminated" },
     ],
-    ctaTo: "/products/spine-robotics" as const,
+    ctaTo: "/products/spine-robotics/" as const,
     ctaLabel: "Explore Spine Robotics",
   },
   {
@@ -118,7 +118,7 @@ const STUDIO_TABS = [
       { value: "< 18 ms", label: "Neural GPU Inference" },
       { value: "60 Hz", label: "Optical Hybrid Support" },
     ],
-    ctaTo: "/products/xvr" as const,
+    ctaTo: "/products/xvr/" as const,
     ctaLabel: "Explore Surgynex XVR",
   },
   {
@@ -133,7 +133,7 @@ const STUDIO_TABS = [
       { value: "+33.5%", label: "ClearView V7 SNR Gain" },
       { value: "LAN QR", label: "Sterile Tablet Console" },
     ],
-    ctaTo: "/products/live" as const,
+    ctaTo: "/products/live/" as const,
     ctaLabel: "Explore Surgynex Live",
   },
   {
@@ -148,7 +148,7 @@ const STUDIO_TABS = [
       { value: "0.02%", label: "Metal Halo Overshoot" },
       { value: "FLFS", label: "Full-Spine Auto-Stitching" },
     ],
-    ctaTo: "/products/droc" as const,
+    ctaTo: "/products/droc/" as const,
     ctaLabel: "Explore Surgynex DROC",
   },
 ] as const;
@@ -296,14 +296,14 @@ function Index() {
 
               <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-full bg-[#121317] px-5 sm:px-7 text-[14px] sm:text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
                 >
                   Request a demo
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  to="/products/spine-robotics"
+                  to="/products/spine-robotics/"
                   className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-full border border-[#212226]/[0.1] bg-white px-5 sm:px-6 text-[14px] sm:text-[15px] font-[450] text-[#121317] transition-colors hover:bg-[#F0F1F5]"
                 >
                   Explore robotics
@@ -522,7 +522,7 @@ function Index() {
               </h2>
             </div>
             <Link
-              to="/products"
+              to="/products/"
               className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-5 text-[14px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
             >
               View all products
@@ -534,12 +534,12 @@ function Index() {
             {surgynexProducts.map((product, idx) => {
               const href =
                 product.id === "robotics"
-                  ? "/products/spine-robotics"
+                  ? "/products/spine-robotics/"
                   : product.id === "xvr"
-                    ? "/products/xvr"
+                    ? "/products/xvr/"
                     : product.id === "live"
-                      ? "/products/live"
-                      : "/products/droc";
+                      ? "/products/live/"
+                      : "/products/droc/";
               const isReversed = idx % 2 === 1;
               const isDarkStage = idx % 2 === 1;
 
@@ -667,7 +667,7 @@ function Index() {
               <span className="block text-[#45474D]">Built on existing C-arms.</span>
             </h2>
             <Link
-              to="/products/spine-robotics"
+              to="/products/spine-robotics/"
               className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
             >
               Explore Spine Robotics
@@ -684,7 +684,7 @@ function Index() {
               <span className="block text-[#45474D]">100% air-gapped sovereignty.</span>
             </h2>
             <Link
-              to="/compatibility"
+              to="/compatibility/"
               className="mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-7 text-[15px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
             >
               Check hardware compatibility
@@ -709,7 +709,7 @@ function Index() {
               </h2>
             </div>
             <Link
-              to="/research"
+              to="/research/"
               className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-5 text-[14px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
             >
               Explore Research Lab
@@ -718,7 +718,7 @@ function Index() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#212226]/[0.08]">
-            <Link to="/research/omnispine" className="group block md:pr-8">
+            <Link to="/research/omnispine/" className="group block md:pr-8">
               <div className="aspect-[16/10] overflow-hidden rounded-[16px] bg-[#0B0C10]">
                 <img
                   src={lumbar512Img}
@@ -742,7 +742,7 @@ function Index() {
               </span>
             </Link>
 
-            <Link to="/research/omnicbct" className="group block md:px-8">
+            <Link to="/research/omnicbct/" className="group block md:px-8">
               <div className="aspect-[16/10] overflow-hidden rounded-[16px] bg-black">
                 <img
                   src={SURGYNEX_CBCT_RENDERS[0]!.image}
@@ -766,7 +766,7 @@ function Index() {
               </span>
             </Link>
 
-            <Link to="/research/v7" className="group block md:pl-8">
+            <Link to="/research/v7/" className="group block md:pl-8">
               <div className="aspect-[16/10] overflow-hidden rounded-[16px] bg-black">
                 <img
                   src={SURGYNEX_V7_CASES[0]!.mono}
@@ -809,7 +809,7 @@ function Index() {
               Direct answers on offline architecture, C-arm compatibility, and Ed25519 licensing.
             </p>
             <Link
-              to="/about"
+              to="/about/"
               className="mt-6 inline-flex h-10 items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-5 text-[14px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
             >
               Read about Surgynex

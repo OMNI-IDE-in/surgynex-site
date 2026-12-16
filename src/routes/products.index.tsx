@@ -108,12 +108,12 @@ function ProductsIndexPage() {
             {surgynexProducts.map((product) => {
               const href =
                 product.id === "robotics"
-                  ? "/products/spine-robotics"
+                  ? "/products/spine-robotics/"
                   : product.id === "xvr"
-                    ? "/products/xvr"
+                    ? "/products/xvr/"
                     : product.id === "live"
-                      ? "/products/live"
-                      : "/products/droc";
+                      ? "/products/live/"
+                      : "/products/droc/";
               return (
                 <article
                   key={product.id}

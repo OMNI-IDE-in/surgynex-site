@@ -59,7 +59,7 @@ function AnnouncementBar() {
   return (
     <div className="h-9 bg-[#F8F9FA] text-[#121317] border-b border-[#121317]/[0.08] px-3 sm:px-4 flex items-center justify-center">
       <Link
-        to="/products/spine-robotics"
+        to="/products/spine-robotics/"
         className="mx-auto flex w-full max-w-[1320px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap text-xs sm:text-[12.5px] group"
       >
         <span className="inline-flex shrink-0 items-center rounded-full bg-[#121317] px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.06em] text-white">
@@ -84,11 +84,11 @@ function AnnouncementBar() {
 }
 
 const navLinks = [
-  { to: "/products", label: "Products" },
-  { to: "/research", label: "Research" },
-  { to: "/compatibility", label: "Compatibility" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/products/", label: "Products" },
+  { to: "/research/", label: "Research" },
+  { to: "/compatibility/", label: "Compatibility" },
+  { to: "/about/", label: "About" },
+  { to: "/contact/", label: "Contact" },
 ] as const;
 
 function SiteHeader() {
@@ -123,7 +123,7 @@ function SiteHeader() {
               onMouseLeave={() => setProductsDropdown(false)}
             >
               <Link
-                to="/products"
+                to="/products/"
                 className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14.5px] font-[450] transition-colors ${
                   pathname.startsWith("/products")
                     ? "bg-[#F0F1F5] text-[#121317]"
@@ -140,12 +140,12 @@ function SiteHeader() {
                     {surgynexProducts.map((p) => {
                       const href =
                         p.id === "robotics"
-                          ? "/products/spine-robotics"
+                          ? "/products/spine-robotics/"
                           : p.id === "xvr"
-                            ? "/products/xvr"
+                            ? "/products/xvr/"
                             : p.id === "live"
-                              ? "/products/live"
-                              : "/products/droc";
+                              ? "/products/live/"
+                              : "/products/droc/";
                       return (
                         <Link
                           key={p.id}
@@ -198,7 +198,7 @@ function SiteHeader() {
               Installers
             </button>
             <Link
-              to="/contact"
+              to="/contact/"
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#121317] px-5 text-[13.5px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
             >
               Request a demo
@@ -254,7 +254,7 @@ function SiteHeader() {
 
               <div className="mt-6 flex flex-col gap-3">
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   onClick={closeMenu}
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15.5px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
                 >
@@ -323,24 +323,24 @@ function SiteFooter() {
               <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
                 <li>
                   <Link
-                    to="/products/spine-robotics"
+                    to="/products/spine-robotics/"
                     className="transition-colors hover:text-[#121317]"
                   >
                     Spine Robotics (#1)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products/xvr" className="transition-colors hover:text-[#121317]">
+                  <Link to="/products/xvr/" className="transition-colors hover:text-[#121317]">
                     Surgynex XVR
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products/live" className="transition-colors hover:text-[#121317]">
+                  <Link to="/products/live/" className="transition-colors hover:text-[#121317]">
                     Surgynex Live
                   </Link>
                 </li>
                 <li>
-                  <Link to="/products/droc" className="transition-colors hover:text-[#121317]">
+                  <Link to="/products/droc/" className="transition-colors hover:text-[#121317]">
                     Surgynex DROC
                   </Link>
                 </li>
@@ -354,24 +354,24 @@ function SiteFooter() {
               <ul className="mt-4 space-y-2.5 text-[14px] text-[#45474D]">
                 <li>
                   <Link
-                    to="/research/omnispine"
+                    to="/research/omnispine/"
                     className="transition-colors hover:text-[#121317]"
                   >
                     SurgynexSpine™ Axial
                   </Link>
                 </li>
                 <li>
-                  <Link to="/research/omnicbct" className="transition-colors hover:text-[#121317]">
+                  <Link to="/research/omnicbct/" className="transition-colors hover:text-[#121317]">
                     SurgynexCBCT™ 3D
                   </Link>
                 </li>
                 <li>
-                  <Link to="/research/v7" className="transition-colors hover:text-[#121317]">
+                  <Link to="/research/v7/" className="transition-colors hover:text-[#121317]">
                     ClearView V7
                   </Link>
                 </li>
                 <li>
-                  <Link to="/compatibility" className="transition-colors hover:text-[#121317]">
+                  <Link to="/compatibility/" className="transition-colors hover:text-[#121317]">
                     Compatibility Matrix
                   </Link>
                 </li>
@@ -393,12 +393,12 @@ function SiteFooter() {
                   </button>
                 </li>
                 <li>
-                  <Link to="/contact" className="transition-colors hover:text-[#121317]">
+                  <Link to="/contact/" className="transition-colors hover:text-[#121317]">
                     Request Demonstration
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="transition-colors hover:text-[#121317]">
+                  <Link to="/about/" className="transition-colors hover:text-[#121317]">
                     About Surgynex
                   </Link>
                 </li>
@@ -565,14 +565,14 @@ export function ContactBand() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              to="/contact"
+              to="/contact/"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-[450] text-[#121317] transition-colors hover:bg-[#F0F1F5]"
             >
               Request a demonstration
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/compatibility"
+              to="/compatibility/"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-[#B7BFD9]/20 px-7 text-[15px] font-[450] text-white backdrop-blur-md transition-colors hover:bg-[#B7BFD9]/30"
             >
               Compatibility matrix
@@ -732,7 +732,7 @@ function DownloadModal({ onClose }: { onClose: () => void }) {
                     size="sm"
                     className="w-full shrink-0 rounded-full sm:w-auto"
                   >
-                    <Link to="/contact" onClick={onClose}>
+                    <Link to="/contact/" onClick={onClose}>
                       Request Demo
                       <ArrowUpRight className="size-3.5" />
                     </Link>

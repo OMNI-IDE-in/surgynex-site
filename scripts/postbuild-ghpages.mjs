@@ -97,7 +97,7 @@ const html404 = `<!DOCTYPE html>
     <p>The page you requested does not exist on surgynex.com or has moved to a new path.</p>
     <div class="actions">
       <a class="primary" href="/">Return to Surgynex</a>
-      <a class="secondary" href="/products/spine-robotics">Spine Robotics</a>
+      <a class="secondary" href="/products/spine-robotics/">Spine Robotics</a>
     </div>
   </main>
 </body>

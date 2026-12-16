@@ -154,6 +154,19 @@ export function organizationSchema(): JsonLdNode {
       "Offline Air-Gapped Medical Software with Ed25519 Licensing",
     ],
     sameAs: ORG_SAME_AS,
+    subjectOf: [
+      {
+        "@type": "NewsArticle",
+        url: "https://exceptional.technology/surgynex-offline-spine-surgery-robot-bengaluru/",
+        name: "No Pre-Op CT, No Cloud: Inside Surgynex, Bengaluru's Offline Spine-Surgery Robot",
+        datePublished: "2026-12-11",
+        publisher: {
+          "@type": "Organization",
+          name: "Exceptional Technology",
+          url: "https://exceptional.technology",
+        },
+      },
+    ],
   };
 }
 

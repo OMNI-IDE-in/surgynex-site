@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Download, Mail, MapPin, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -50,8 +50,26 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const { product } = Route.useSearch();
   const { openDownloadModal } = useSurgynexModals();
+  const [selectedProduct, setSelectedProduct] = useState<string>(
+    product || surgynexProducts[0]!.name,
+  );
   const [draft, setDraft] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (product) {
+      setSelectedProduct(product);
+      return;
+    }
+    const rawHash = window.location.hash;
+    if (rawHash.startsWith("#product=")) {
+      try {
+        setSelectedProduct(decodeURIComponent(rawHash.slice("#product=".length)));
+      } catch {
+        // ignore malformed hash
+      }
+    }
+  }, [product]);
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -246,7 +264,8 @@ function ContactPage() {
                     Product Interest
                     <select
                       name="product"
-                      defaultValue={product || surgynexProducts[0]!.name}
+                      value={selectedProduct}
+                      onChange={(e) => setSelectedProduct(e.target.value)}
                       className="mt-2 w-full rounded-2xl border border-[#212226]/[0.12] bg-white px-4 py-3 text-sm font-normal text-[#121317] focus:border-[#121317] focus:outline-none"
                     >
                       {surgynexProducts.map((p) => (

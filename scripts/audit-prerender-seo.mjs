@@ -162,7 +162,20 @@ for (const route of ROUTES) {
     fail(`${route}: preloader missing aria-hidden="true"`);
   }
 
-  // 9. Check no unrendered error fallback
+  // 9. Enforce zero internal links without trailing slashes (prevent 301 redirect crawl chains)
+  const internalHrefs = [...html.matchAll(/href="(\/(?:products|research|compatibility|about|contact)(?:\/[^"#?]*)?)(?:\?[^"]*)?"/gi)];
+  for (const m of internalHrefs) {
+    const rawHref = m[0];
+    const pathPart = m[1];
+    if (rawHref.includes("?product=")) {
+      fail(`${route}: internal link uses crawlable query param instead of hash (${rawHref})`);
+    }
+    if (!pathPart.endsWith("/")) {
+      fail(`${route}: internal link missing trailing slash (${rawHref}) — causes 301 redirect on GitHub Pages`);
+    }
+  }
+
+  // 10. Check no unrendered error fallback
   if (html.includes("This page didn't load")) {
     fail(`${route}: rendered ErrorComponent fallback!`);
   }
