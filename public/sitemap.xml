@@ -115,6 +115,18 @@
   </url>
 
   <url>
+    <loc>https://surgynex.com/beta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://surgynex.com/assets/omni-cero-droc.png</image:loc>
+      <image:title>Surgynex DROC Beta — InnoCare Yushan V17C &amp; V14C Support</image:title>
+      <image:caption>Zero-touch native InnoCare Yushan V17C and V14C compatibility over Wireless Direct AP + AED, verified end-to-end.</image:caption>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://surgynex.com/about/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>

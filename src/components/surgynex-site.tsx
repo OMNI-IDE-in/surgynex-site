@@ -393,6 +393,11 @@ function SiteFooter() {
                   </button>
                 </li>
                 <li>
+                  <Link to="/beta/" className="transition-colors hover:text-[#121317]">
+                    Beta Releases
+                  </Link>
+                </li>
+                <li>
                   <Link to="/contact/" className="transition-colors hover:text-[#121317]">
                     Request Demonstration
                   </Link>

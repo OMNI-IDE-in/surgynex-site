@@ -21,6 +21,7 @@ const ROUTES = [
   "/research/omnicbct",
   "/research/v7",
   "/compatibility",
+  "/beta",
   "/about",
   "/contact",
 ];
@@ -62,7 +63,7 @@ for (const file of REQUIRED_STATIC) {
   }
 }
 
-console.log("\n=== 2. Auditing Prerendered Raw HTML for All 13 Routes (Googlebot / Bingbot) ===");
+console.log(`\n=== 2. Auditing Prerendered Raw HTML for All ${ROUTES.length} Routes (Googlebot / Bingbot) ===`);
 for (const route of ROUTES) {
   const htmlPath =
     route === "/"
@@ -163,7 +164,7 @@ for (const route of ROUTES) {
   }
 
   // 9. Enforce zero internal links without trailing slashes (prevent 301 redirect crawl chains)
-  const internalHrefs = [...html.matchAll(/href="(\/(?:products|research|compatibility|about|contact)(?:\/[^"#?]*)?)(?:\?[^"]*)?"/gi)];
+  const internalHrefs = [...html.matchAll(/href="(\/(?:products|research|compatibility|beta|about|contact)(?:\/[^"#?]*)?)(?:\?[^"]*)?"/gi)];
   for (const m of internalHrefs) {
     const rawHref = m[0];
     const pathPart = m[1];
@@ -190,5 +191,5 @@ if (failures > 0) {
   console.error(`Audit FAILED with ${failures} issue(s).`);
   process.exit(1);
 } else {
-  console.log("ALL 13 PRERENDERED ROUTES + STATIC GITHUB PAGES SEO ASSETS PASSED 100%!");
+  console.log(`ALL ${ROUTES.length} PRERENDERED ROUTES + STATIC GITHUB PAGES SEO ASSETS PASSED 100%!`);
 }

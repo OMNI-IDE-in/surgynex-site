@@ -43,6 +43,7 @@ export const SITE_ROUTES = [
   "/research/omnicbct",
   "/research/v7",
   "/compatibility",
+  "/beta",
   "/about",
   "/contact",
 ] as const;

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BetaRouteImport } from './routes/beta'
 import { Route as CompatibilityRouteImport } from './routes/compatibility'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -31,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetaRoute = BetaRouteImport.update({
+  id: '/beta',
+  path: '/beta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompatibilityRoute = CompatibilityRouteImport.update({
@@ -92,6 +98,7 @@ const ResearchV7Route = ResearchV7RouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/beta': typeof BetaRoute
   '/compatibility': typeof CompatibilityRoute
   '/contact': typeof ContactRoute
   '/products/droc': typeof ProductsDrocRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/beta': typeof BetaRoute
   '/compatibility': typeof CompatibilityRoute
   '/contact': typeof ContactRoute
   '/products/droc': typeof ProductsDrocRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/beta': typeof BetaRoute
   '/compatibility': typeof CompatibilityRoute
   '/contact': typeof ContactRoute
   '/products/droc': typeof ProductsDrocRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/beta'
     | '/compatibility'
     | '/contact'
     | '/products/droc'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/beta'
     | '/compatibility'
     | '/contact'
     | '/products/droc'
@@ -170,6 +181,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/beta'
     | '/compatibility'
     | '/contact'
     | '/products/droc'
@@ -186,6 +198,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BetaRoute: typeof BetaRoute
   CompatibilityRoute: typeof CompatibilityRoute
   ContactRoute: typeof ContactRoute
   ProductsDrocRoute: typeof ProductsDrocRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beta': {
+      id: '/beta'
+      path: '/beta'
+      fullPath: '/beta'
+      preLoaderRoute: typeof BetaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compatibility': {
@@ -298,6 +318,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BetaRoute: BetaRoute,
   CompatibilityRoute: CompatibilityRoute,
   ContactRoute: ContactRoute,
   ProductsDrocRoute: ProductsDrocRoute,

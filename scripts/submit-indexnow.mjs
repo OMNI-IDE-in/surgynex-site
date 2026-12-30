@@ -20,6 +20,7 @@ const URL_LIST = [
   `https://${HOST}/research/omnicbct/`,
   `https://${HOST}/research/v7/`,
   `https://${HOST}/compatibility/`,
+  `https://${HOST}/beta/`,
   `https://${HOST}/about/`,
   `https://${HOST}/contact/`,
 ];

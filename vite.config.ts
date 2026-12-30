@@ -61,6 +61,7 @@ export default defineConfig({
         { path: "/research/omnicbct" },
         { path: "/research/v7" },
         { path: "/compatibility" },
+        { path: "/beta" },
         { path: "/about" },
         { path: "/contact" },
       ],
