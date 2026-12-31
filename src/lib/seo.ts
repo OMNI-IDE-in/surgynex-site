@@ -26,6 +26,7 @@ export const INDEXNOW_KEY = "7f4e9c2a8b1d6e0f3a5c8d2e9b4f1a6c";
 export const ORG_SAME_AS: string[] = [
   PARENT_ORG_URL,
   SITE_URL,
+  "https://lab.surgynex.com/",
   "https://www.producthunt.com/products/surgynex",
   "https://launchbuff.com/products/surgynex-ikj6rx",
   "https://programmerneeds.com/tools/surgynex",
@@ -152,6 +153,7 @@ export function organizationSchema(): JsonLdNode {
       "Tracker-Free 2D/3D X-Ray Volume Registration (XVR)",
       "Real-Time C-Arm Fluoroscopy & Digital Subtraction Angiography (DSA)",
       "Multi-Brand Flat-Panel Detector Digital Radiography (DROC)",
+      "Clinical Laboratory Information Management System (LIMS)",
       "Offline Air-Gapped Medical Software with Ed25519 Licensing",
     ],
     sameAs: ORG_SAME_AS,
@@ -247,6 +249,48 @@ export function productSchema(product: SurgynexProduct, path: string, imageUrl?:
     featureList: product.highlights,
     ...(product.fileSize ? { fileSize: product.fileSize } : {}),
     ...(product.download ? { downloadUrl: product.download } : {}),
+  };
+}
+
+export function surgynexLabSchema(): JsonLdNode {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": "https://lab.surgynex.com/#software",
+    name: "Surgynex Lab",
+    alternateName: "Surgynex Lab Clinical LIMS",
+    applicationCategory: "HealthApplication",
+    applicationSubCategory: "Clinical Laboratory Information Management System (LIMS)",
+    operatingSystem: "Web, Windows, macOS, Linux, iOS, Android",
+    url: "https://lab.surgynex.com/",
+    image: "https://lab.surgynex.com/og-surgynex-lab.png",
+    description:
+      "Multi-tenant clinical LIMS for hospital labs and diagnostic centers by Surgynex (a Babell Group company): patient registration, split billing, 196 verified pathology tests, live auto-calculations, sex- and infant-aware flagging, PBKDF2 passkey-signed A4 PDF reports, and free WhatsApp Web dispatch with a rolling 2,000-patient active cap.",
+    brand: {
+      "@type": "Brand",
+      name: ORG_NAME,
+    },
+    publisher: { "@id": ORG_ID },
+    offers: {
+      "@type": "Offer",
+      price: "699",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: "https://lab.surgynex.com/#onboarding",
+      description:
+        "Affordable monthly hospital LIMS starting at ₹699/month with Admin, Reception, and Doctor portals.",
+    },
+    featureList: [
+      "Multi-tenant cloud LIMS with strict per-hospital data isolation",
+      "Role-based portals for Admin, Reception, and Doctor",
+      "196-item verified pathology test catalog (183 tests, 12 profiles, 1 bill-only)",
+      "Patient registration, split Cash/Online/Others billing, and backdated entries (1900 to today)",
+      "Live auto-calculations for CBC indices, LFT, RFT, and Lipid Profile",
+      "Sex- and infant-aware Low, High, and Critical result flagging verified server-side",
+      "PBKDF2-SHA256 hashed doctor passkey authorization with brute-force lockouts",
+      "Authentic A4 PDF reports with QR validation, Sample ID barcode, and handwritten signature block",
+      "Free WhatsApp Web and email report dispatch",
+      "Rolling 2,000-patient active storage cap with zero monthly resets",
+    ],
   };
 }
 

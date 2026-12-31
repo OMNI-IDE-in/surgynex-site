@@ -165,6 +165,25 @@ function SiteHeader() {
                         </Link>
                       );
                     })}
+                    <a
+                      href="https://lab.surgynex.com/"
+                      target="_blank"
+                      rel="noopener"
+                      className="mt-1 block rounded-2xl border-t border-[#212226]/[0.06] p-3 transition-colors hover:bg-[#F8F9FC]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[13px] font-medium text-[#121317]">
+                          Surgynex Lab
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#216E39]/10 px-2 py-0.5 text-[10px] font-medium text-[#216E39]">
+                          Cloud LIMS
+                          <ArrowUpRight className="size-2.5" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-[#45474D] line-clamp-1">
+                        Diagnostics you can sign your name to.
+                      </p>
+                    </a>
                   </div>
                 </div>
               )}
@@ -343,6 +362,17 @@ function SiteFooter() {
                   <Link to="/products/droc/" className="transition-colors hover:text-[#121317]">
                     Surgynex DROC
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href="https://lab.surgynex.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1 transition-colors hover:text-[#121317]"
+                  >
+                    Surgynex Lab
+                    <ArrowUpRight className="size-3 opacity-70" aria-hidden="true" />
+                  </a>
                 </li>
               </ul>
             </div>

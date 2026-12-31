@@ -8,6 +8,8 @@
 - [Surgynex XVR](https://surgynex.com/products/xvr): Tracker-free neural 2D/3D X-Ray Volume Registration (< 0.8 mm MTRE, < 18 ms GPU pose inference) for standard mobile C-arms.
 - [Surgynex Live](https://surgynex.com/products/live): Real-time 30 FPS C-arm fluoroscopy capture with motion-corrected Digital Subtraction Angiography (DSA), vascular roadmapping, ClearView V7 enhancement, and sterile tablet console.
 - [Surgynex DROC](https://surgynex.com/products/droc): India's multi-brand digital radiography acquisition console supporting 11 flat-panel detector brands, 4 X-ray generator families, 4 DICOM dry laser film imagers, Symphony v3.0 processing, and FLFS full-spine auto-stitching.
+- [Surgynex Lab](https://lab.surgynex.com/): Multi-tenant clinical LIMS for hospital labs and diagnostic centers starting at ₹699/month — full Admin, Reception, and Doctor portals, patient registration, split billing, 196 verified pathology tests, live CBC/LFT/RFT/Lipid auto-calculations, sex- and infant-aware flagging, PBKDF2 passkey-signed A4 PDF reports with QR validation, and free WhatsApp Web dispatch (rolling 2,000-patient active cap).
+- [Surgynex DROC Beta](https://surgynex.com/beta/): Client testing portal with Flagship Version Release v7.2 (QUANTUM-JND v7.2 OMEGA-GOLD) alongside v6.0, and zero-touch native InnoCare Yushan V17C & V14C support over Wireless Direct AP + AED.
 
 ## Surgynex Research Lab
 - [Research Lab Overview](https://surgynex.com/research): Foundational intraoperative imaging physics engines running 100% offline.

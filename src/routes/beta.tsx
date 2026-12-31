@@ -27,7 +27,14 @@ import {
   organizationSchema,
   webPageSchema,
 } from "@/lib/seo";
-import { drocImg, spineProofImg } from "@/lib/surgynex-data";
+import { drocImg, quantumJndV7ProofImg, spineProofImg } from "@/lib/surgynex-data";
+
+const FLAGSHIP_DOWNLOAD_URL =
+  "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v2.0/Surgynex_DROC_Production_Setup.exe";
+const FLAGSHIP_FILE_SIZE = "148.9 MB";
+const FLAGSHIP_FILE_BYTES = "156,169,657 bytes";
+const FLAGSHIP_RELEASE_TAG = "v2.0";
+const FLAGSHIP_UPDATED_DATE = "31 Dec 2026";
 
 const BETA_DOWNLOAD_URL =
   "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v1.0.0/Surgynex_DROC_Production_Setup.exe";
@@ -208,7 +215,7 @@ function BetaPage() {
 
   const copyDownloadUrl = async () => {
     try {
-      await navigator.clipboard.writeText(BETA_DOWNLOAD_URL);
+      await navigator.clipboard.writeText(FLAGSHIP_DOWNLOAD_URL);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -225,7 +232,7 @@ function BetaPage() {
             <div className="min-w-0 lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#F0F1F5] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121317]">
                 <span className="size-1.5 rounded-full bg-[#216E39]" aria-hidden="true" />
-                Beta Testing Channel · {BETA_UPDATED_DATE}
+                Flagship Beta · {FLAGSHIP_UPDATED_DATE}
               </div>
 
               <h1 className="mt-5 font-display-hero text-[40px] leading-[1.03] text-[#121317] sm:text-[54px] lg:text-[62px]">
@@ -237,39 +244,51 @@ function BetaPage() {
               </p>
 
               <p className="mt-5 max-w-xl text-[15.5px] leading-[1.65] text-[#45474D] sm:text-[16.5px]">
-                Now verified end-to-end over{" "}
-                <span className="font-medium text-[#121317]">Wireless Direct AP + AED</span>.
-                Built for client teams, hospitals, and imaging partners actively testing and
-                deploying our latest zero-touch flat-panel acquisition release on Windows.
+                Now shipping with our new proprietary lab imaging engine (highest achieved quality,{" "}
+                <span className="font-medium text-[#121317]">QUANTUM-JND v7.2 OMEGA-GOLD</span>) and
+                full end-to-end{" "}
+                <span className="font-medium text-[#121317]">Wireless Direct AP + AED</span>{" "}
+                support on Windows.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-8 flex flex-col gap-3">
                 <a
-                  href={BETA_DOWNLOAD_URL}
+                  href={FLAGSHIP_DOWNLOAD_URL}
                   download={BETA_FILENAME}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034] sm:w-auto"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034] sm:w-fit"
                 >
-                  <Download className="size-4 shrink-0" aria-hidden="true" />
-                  Download for Windows ({BETA_FILE_SIZE})
+                  <Zap className="size-4 shrink-0 text-[#7EE7A0]" aria-hidden="true" />
+                  Flagship Version Release v7.2 ({FLAGSHIP_FILE_SIZE})
                 </a>
 
-                <button
-                  type="button"
-                  onClick={copyDownloadUrl}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#212226]/[0.08] bg-[#F0F1F5] px-6 text-[14.5px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0] sm:w-auto cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="size-4 text-[#216E39]" aria-hidden="true" />
-                      Copied installer link
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-4" aria-hidden="true" />
-                      Copy link
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <a
+                    href={BETA_DOWNLOAD_URL}
+                    download={BETA_FILENAME}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#212226]/[0.08] bg-[#F0F1F5] px-6 text-[14px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0] sm:w-auto"
+                  >
+                    <Download className="size-4 shrink-0" aria-hidden="true" />
+                    Download for Windows ({BETA_FILE_SIZE} · v6.0)
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={copyDownloadUrl}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#212226]/[0.08] bg-white px-5 text-[14px] font-[450] text-[#121317] transition-colors hover:bg-[#F8F9FC] sm:w-auto cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="size-4 text-[#216E39]" aria-hidden="true" />
+                        Copied installer link
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-4" aria-hidden="true" />
+                        Copy link
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-[#6B7280]">
@@ -283,7 +302,7 @@ function BetaPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <FlaskConical className="size-3.5 text-[#216E39]" aria-hidden="true" />
-                  Build {BETA_RELEASE_TAG}
+                  Flagship v7.2 · {FLAGSHIP_FILE_SIZE}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Lock className="size-3.5 text-[#121317]" aria-hidden="true" />
@@ -376,6 +395,43 @@ function BetaPage() {
                 <div className="mt-0.5 text-xs text-[#6B7280]">{item.detail}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Proprietary Lab Engine Proof Showcase: QUANTUM-JND v7.2 OMEGA-GOLD */}
+      <section className="bg-white px-4 pt-12 sm:px-8 sm:pt-16">
+        <div className="mx-auto max-w-[1320px] overflow-hidden rounded-[24px] border border-[#212226]/[0.08] bg-[#F8F9FC] sm:rounded-[32px]">
+          <div className="flex flex-col gap-4 border-b border-[#212226]/[0.06] px-6 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:py-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#216E39]">
+                New Proprietary Lab Engine · {FLAGSHIP_RELEASE_TAG} ({FLAGSHIP_UPDATED_DATE})
+              </p>
+              <h2 className="mt-2 font-display-section text-[28px] leading-[1.08] text-[#121317] sm:text-[38px]">
+                Highest achieved image quality in our lab.
+              </h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[#45474D]">
+                Side-by-side benchmark comparing Previous v6.0 APEX, the new QUANTUM-JND v7.2
+                OMEGA-GOLD engine (1.13s processing), and hospital reference imaging across real
+                hand PA, chest vasculature, spine trabeculae, and fine-detail phantoms.
+              </p>
+            </div>
+            <a
+              href={FLAGSHIP_DOWNLOAD_URL}
+              download={BETA_FILENAME}
+              className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#121317] px-6 text-[14px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
+            >
+              <Zap className="size-4 text-[#7EE7A0]" aria-hidden="true" />
+              Flagship Version Release v7.2
+            </a>
+          </div>
+          <div className="bg-[#0B0C10] p-3 sm:p-6">
+            <img
+              src={quantumJndV7ProofImg}
+              alt="QUANTUM-JND v7.2 OMEGA-GOLD vs Previous v6.0 APEX vs Hospital Benchmark radiographic proof"
+              className="mx-auto h-auto w-full max-w-5xl rounded-2xl object-contain"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

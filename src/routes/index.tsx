@@ -45,6 +45,8 @@ import {
   surgynexProducts,
   xvrImg,
 } from "@/lib/surgynex-data";
+import surgynexLabDashboardImg from "@/assets/surgynex-lab-dashboard.webp";
+import surgynexLabReportImg from "@/assets/surgynex-lab-report.webp";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -649,6 +651,128 @@ function Index() {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BAND 4.5: SURGYNEX LAB (CLOUD CLINICAL LIMS · STARTING AT ₹699/MONTH)
+         ===================================================================== */}
+      <section className="border-t border-[#212226]/[0.06] bg-[#F8F9FC] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#121317] border border-[#212226]/[0.08]">
+                <span className="size-1.5 rounded-full bg-[#216E39]" aria-hidden="true" />
+                Live in Partner Hospitals · Starting at ₹699 / month
+              </div>
+              <h2 className="mt-4 font-display-section text-[34px] leading-[1.06] text-[#121317] sm:text-[46px]">
+                Surgynex Lab.
+                <span className="block text-[#45474D]">Diagnostics you can sign your name to.</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-[#45474D] sm:text-[16.5px]">
+                A multi-tenant clinical LIMS built for hospital labs and diagnostic centers,
+                starting at <span className="font-medium text-[#121317]">₹699/month</span>. Full{" "}
+                <span className="font-medium text-[#121317]">Admin, Reception, and Doctor</span>{" "}
+                portals with split billing, 196 verified pathology tests, live CBC/LFT/RFT/Lipid
+                calculations, PBKDF2 passkey-signed A4 PDF reports with QR validation, and free
+                WhatsApp Web dispatch.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+              <a
+                href="https://lab.surgynex.com/"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
+              >
+                Open Surgynex Lab
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://lab.surgynex.com/#onboarding"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-[#212226]/[0.08] bg-white px-6 text-[14.5px] font-[450] text-[#121317] transition-colors hover:bg-[#F0F1F5]"
+              >
+                Start at ₹699/mo
+              </a>
+            </div>
+          </div>
+
+          {/* Real Product Screenshots */}
+          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <a
+              href="https://lab.surgynex.com/"
+              target="_blank"
+              rel="noopener"
+              className="group overflow-hidden rounded-[24px] border border-[#212226]/[0.08] bg-white shadow-[0_18px_45px_-20px_rgba(11,12,16,0.14)]"
+            >
+              <div className="flex items-center justify-between border-b border-[#212226]/[0.06] px-5 py-3 text-xs">
+                <span className="font-medium text-[#121317]">
+                  Doctor Waiting List &amp; Operations Dashboard
+                </span>
+                <span className="rounded-full bg-[#216E39]/10 px-2.5 py-0.5 text-[10.5px] font-medium text-[#216E39]">
+                  Admin · Doctor · Reception
+                </span>
+              </div>
+              <div className="bg-[#0B0C10]">
+                <img
+                  src={surgynexLabDashboardImg}
+                  alt="Surgynex Lab clinical LIMS waiting list and operations dashboard"
+                  className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+
+            <a
+              href="https://lab.surgynex.com/"
+              target="_blank"
+              rel="noopener"
+              className="group overflow-hidden rounded-[24px] border border-[#212226]/[0.08] bg-white shadow-[0_18px_45px_-20px_rgba(11,12,16,0.14)]"
+            >
+              <div className="flex items-center justify-between border-b border-[#212226]/[0.06] px-5 py-3 text-xs">
+                <span className="font-medium text-[#121317]">
+                  Passkey-Signed A4 PDF Report &amp; QR Validation
+                </span>
+                <span className="rounded-full bg-[#F0F1F5] px-2.5 py-0.5 text-[10.5px] font-medium text-[#45474D]">
+                  Trend Report V2 · Barcode
+                </span>
+              </div>
+              <div className="bg-[#0B0C10]">
+                <img
+                  src={surgynexLabReportImg}
+                  alt="Surgynex Lab official A4 PDF report preview with QR validation and barcode"
+                  className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+          </div>
+
+          {/* Role & Pricing Highlights */}
+          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+            {[
+              { value: "₹699/mo", label: "Starting Price", sub: "Offline provisioned" },
+              { value: "3 Portals", label: "Admin · Doctor · Reception", sub: "Strict RBAC & audit logs" },
+              { value: "196 Tests", label: "Verified Catalog", sub: "Auto-calc & critical flags" },
+              { value: "2,000 Cap", label: "Rolling Storage", sub: "Zero monthly resets" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-[#212226]/[0.06] bg-white p-4 sm:p-5"
+              >
+                <div className="font-display text-2xl font-[450] text-[#121317] sm:text-3xl">
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#121317]">
+                  {stat.label}
+                </div>
+                <div className="mt-0.5 text-[11.5px] text-[#6B7280]">{stat.sub}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

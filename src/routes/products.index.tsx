@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Download } from "lucide-react";
 
 import { SpineRevealStage } from "@/components/spine-reveal-stage";
 import { ContactBand, useSurgynexModals } from "@/components/surgynex-site";
@@ -7,6 +7,7 @@ import {
   SITE_URL,
   buildPageHead,
   organizationSchema,
+  surgynexLabSchema,
   webPageSchema,
 } from "@/lib/seo";
 import {
@@ -72,10 +73,17 @@ export const Route = createFileRoute("/products/")({
               "@type": "ListItem",
               position: 4,
               name: "SURGYNEX DROC",
-              url: `${SITE_URL}/products/droc`,
+              url: `${SITE_URL}/products/droc/`,
+            },
+            {
+              "@type": "ListItem",
+              position: 5,
+              name: "SURGYNEX LAB",
+              url: "https://lab.surgynex.com/",
             },
           ],
         },
+        surgynexLabSchema(),
       ],
     }),
   component: ProductsIndexPage,
@@ -204,6 +212,83 @@ function ProductsIndexPage() {
                 </article>
               );
             })}
+          </div>
+
+          {/* New Product: Surgynex Lab (lab.surgynex.com) */}
+          <div className="mt-16 overflow-hidden rounded-[28px] border border-[#121317]/[0.08] bg-[#0B0C10] p-7 text-white sm:rounded-[36px] sm:p-10 lg:p-14">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#7EE7A0]">
+                  <span className="size-1.5 rounded-full bg-[#7EE7A0]" aria-hidden="true" />
+                  New Product · Cloud Clinical LIMS
+                </div>
+                <h2 className="mt-4 font-display-section text-[30px] font-[450] leading-[1.08] text-white sm:text-[42px]">
+                  Surgynex Lab — Diagnostics you can sign your name to.
+                </h2>
+                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#9CA3AF] sm:text-base">
+                  Multi-tenant clinical Laboratory Information Management System (LIMS) for
+                  hospital labs and diagnostic centers. Handles patient registration, split billing,
+                  196 verified pathology tests, live CBC/LFT/RFT/Lipid auto-calculations, sex- and
+                  infant-aware abnormal flagging, PBKDF2 passkey-signed A4 PDF reports with QR
+                  validation, and free WhatsApp Web dispatch.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://lab.surgynex.com/"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-[450] text-[#121317] transition-colors hover:bg-[#F0F1F5]"
+                  >
+                    Open Surgynex Lab
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://lab.surgynex.com/#onboarding"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-white/[0.08] px-6 text-[14.5px] font-[450] text-white transition-colors hover:bg-white/[0.14]"
+                  >
+                    Request lab onboarding
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
+                {[
+                  { value: "196", label: "Verified Pathology Tests", sub: "183 tests · 12 profiles" },
+                  { value: "3 Portals", label: "Admin · Reception · Doctor", sub: "Per-hospital isolation" },
+                  { value: "2,000", label: "Rolling Patient Cap", sub: "Zero monthly resets" },
+                  { value: "PBKDF2", label: "Passkey Doctor Sign-Off", sub: "QR-validated A4 PDF" },
+                ].map((s) => (
+                  <div
+                    key={s.label}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-4 sm:p-5"
+                  >
+                    <div className="font-display text-2xl font-[450] text-white sm:text-3xl">
+                      {s.value}
+                    </div>
+                    <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#E5E7EB]">
+                      {s.label}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] text-[#9CA3AF]">{s.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 text-xs text-[#9CA3AF]">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-[#7EE7A0]" aria-hidden="true" />
+                Backdated records (1900 to today)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-[#7EE7A0]" aria-hidden="true" />
+                Free WhatsApp Web &amp; email dispatch
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-[#7EE7A0]" aria-hidden="true" />
+                lab.surgynex.com
+              </span>
+            </div>
           </div>
 
           {/* Intraoperative Clinical OR Video Section */}

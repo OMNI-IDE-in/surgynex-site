@@ -79,3 +79,15 @@
 ## 5. Offline Security & Licensing
 - **Zero Cloud**: Every reconstruction, neural pose solver, fluoroscopy pipeline, and robotic kinematic loop runs locally inside the OR.
 - **Ed25519 Node-Locked Cryptography**: Licenses are mathematically verified offline against workstation hardware UUIDs without internet activation servers.
+
+
+## Surgynex Lab — Clinical LIMS (https://lab.surgynex.com/)
+- Category: Multi-tenant Clinical Laboratory Information Management System (LIMS) SaaS for hospital labs and diagnostic centers
+- Tagline: "Diagnostics you can sign your name to."
+- Operator: Surgynex, a Babell Group company (`contact@surgynex.com`)
+- Portals: Admin, Reception, and Doctor with strict per-hospital data isolation
+- Test Catalog: 196 verified pathology items (183 tests, 12 profiles, 1 bill-only)
+- Workflows: Patient registration, split Cash/Online/Others billing, backdated records (1900 to today), live CBC/LFT/RFT/Lipid auto-calculations, sex- and infant-aware Low/High/Critical flagging verified server-side
+- Signing & Reporting: PBKDF2-SHA256 hashed doctor passkey signing with lockouts, A4 PDF reports with QR validation, Sample ID barcode, custom letterhead, handwritten signature block, Combined/Separate/Compact modes, SI Secondary Units, and free WhatsApp Web / email dispatch
+- Storage: Rolling 2,000-patient active cap with zero monthly resets
+- Onboarding: https://lab.surgynex.com/#onboarding

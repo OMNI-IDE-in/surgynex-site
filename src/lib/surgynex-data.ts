@@ -7,6 +7,7 @@ import liveImg from "@/assets/livecarmstreamer.webp";
 import xvrImg from "@/assets/xvr.webp";
 import workstationImg from "@/assets/workstation_ui.webp";
 import drocImg from "@/assets/omni-cero-droc.webp";
+import quantumJndV7ProofImg from "@/assets/quantum-jnd-v7-proof.webp";
 import spineProofImg from "@/assets/symphony-v3-spine-proof.webp";
 import flfsStitchProofImg from "@/assets/flfs-panoramic-stitching-proof.webp";
 import ctMprSliceImg from "@/assets/ct_mpr_slice.webp";
@@ -52,6 +53,7 @@ export {
   xvrImg,
   workstationImg,
   drocImg,
+  quantumJndV7ProofImg,
   spineProofImg,
   flfsStitchProofImg,
   ctMprSliceImg,
@@ -175,10 +177,6 @@ export const surgynexProducts: SurgynexProduct[] = [
     image: xvrImg,
     secondaryImage: workstationImg,
     badge: "Neural 2D/3D Registration",
-    filename: "XVR_Cero_Setup.exe",
-    fileSize: "~319 MB",
-    download:
-      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/XVR_Cero_Setup.exe",
     description:
       "Connect the intraoperative image directly to the patient's 3D anatomy. Surgynex XVR (X-ray Volume Registration) neural pose estimation aligns live 2D C-arm fluoroscopy frames with 3D CT/MRI volumes for sub-millimeter surgical guidance—with or without external optical camera carts.",
     short: "Sub-millimeter 3D spine guidance from the C-arm you already own.",
@@ -321,9 +319,9 @@ export const surgynexProducts: SurgynexProduct[] = [
     secondaryImage: spineProofImg,
     badge: "India's First Multi-Brand DROC",
     filename: "Surgynex_DROC_Production_Setup.exe",
-    fileSize: "~215 MB",
+    fileSize: "~149 MB",
     download:
-      "https://github.com/OMNI-IDE-in/omni-cero-releases/releases/download/v2/Surgynex_DROC_Production_Setup.exe",
+      "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v2.0/Surgynex_DROC_Production_Setup.exe",
     description:
       "One unified acquisition platform. A universe of flat-panel detectors. Surgynex DROC connects 11 global flat-panel detector manufacturers, 4 high-frequency X-ray generator series, and 4 DICOM dry laser film imager brands with Symphony™ v3.0 multi-scale metal-halo elimination and FLFS full-spine panoramic auto-stitching.",
     short: "Digital radiography acquisition and full-spine stitching, completely unified.",
@@ -969,6 +967,10 @@ export const SURGYNEX_FAQS = [
   {
     q: "How is the Surgynex platform licensed and secured?",
     a: "All Surgynex software modules are cryptographically node-locked to the workstation's motherboard, CPU, and hardware UUID using asymmetric Ed25519 digital signatures verified mathematically on-device.",
+  },
+  {
+    q: "What is Surgynex Lab (lab.surgynex.com)?",
+    a: "Surgynex Lab (https://lab.surgynex.com/) is our multi-tenant clinical Laboratory Information Management System (LIMS) for hospital labs and diagnostic centers. It unifies patient registration, split billing, 196 verified pathology tests, live CBC/LFT/RFT/Lipid auto-calculations, sex- and infant-aware abnormal flagging, PBKDF2 passkey-signed A4 PDF reports with QR validation, and free WhatsApp Web dispatch with a rolling 2,000-patient active cap.",
   },
   {
     q: "Who develops Surgynex (surgynex.com) and what specialty does it serve?",
