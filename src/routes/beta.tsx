@@ -31,10 +31,10 @@ import { drocImg, quantumJndV7ProofImg, spineProofImg } from "@/lib/surgynex-dat
 
 const FLAGSHIP_DOWNLOAD_URL =
   "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v2.0/Surgynex_DROC_Production_Setup.exe";
-const FLAGSHIP_FILE_SIZE = "148.9 MB";
-const FLAGSHIP_FILE_BYTES = "156,169,657 bytes";
+const FLAGSHIP_FILE_SIZE = "148.2 MB";
+const FLAGSHIP_FILE_BYTES = "155,362,151 bytes";
 const FLAGSHIP_RELEASE_TAG = "v2.0";
-const FLAGSHIP_UPDATED_DATE = "31 Dec 2026";
+const FLAGSHIP_UPDATED_DATE = "2 Jan 2027";
 
 const BETA_DOWNLOAD_URL =
   "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v1.0.0/Surgynex_DROC_Production_Setup.exe";
@@ -252,14 +252,19 @@ function BetaPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3">
-                <a
-                  href={FLAGSHIP_DOWNLOAD_URL}
-                  download={BETA_FILENAME}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034] sm:w-fit"
-                >
-                  <Zap className="size-4 shrink-0 text-[#7EE7A0]" aria-hidden="true" />
-                  Flagship Version Release v7.2 ({FLAGSHIP_FILE_SIZE})
-                </a>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <a
+                    href={FLAGSHIP_DOWNLOAD_URL}
+                    download={BETA_FILENAME}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#121317] px-7 text-[15px] font-[450] text-white transition-colors hover:bg-[#2F3034] sm:w-fit"
+                  >
+                    <Zap className="size-4 shrink-0 text-[#7EE7A0]" aria-hidden="true" />
+                    Flagship Version Release v7.2 ({FLAGSHIP_FILE_SIZE})
+                  </a>
+                  <span className="inline-flex w-fit items-center rounded-full bg-[#216E39]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#216E39]">
+                    New Version · Stable
+                  </span>
+                </div>
 
                 <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   <a
@@ -416,14 +421,19 @@ function BetaPage() {
                 hand PA, chest vasculature, spine trabeculae, and fine-detail phantoms.
               </p>
             </div>
-            <a
-              href={FLAGSHIP_DOWNLOAD_URL}
-              download={BETA_FILENAME}
-              className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#121317] px-6 text-[14px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
-            >
-              <Zap className="size-4 text-[#7EE7A0]" aria-hidden="true" />
-              Flagship Version Release v7.2
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={FLAGSHIP_DOWNLOAD_URL}
+                download={BETA_FILENAME}
+                className="inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#121317] px-6 text-[14px] font-[450] text-white transition-colors hover:bg-[#2F3034]"
+              >
+                <Zap className="size-4 text-[#7EE7A0]" aria-hidden="true" />
+                Flagship Version Release v7.2
+              </a>
+              <span className="inline-flex items-center rounded-full bg-[#216E39]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#216E39]">
+                New Version · Stable
+              </span>
+            </div>
           </div>
           <div className="bg-[#0B0C10] p-3 sm:p-6">
             <img

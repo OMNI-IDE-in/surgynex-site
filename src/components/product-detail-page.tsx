@@ -62,14 +62,21 @@ export function ProductDetailPage({ product }: { product: SurgynexProduct }) {
                 </Link>
 
                 {product.download && (
-                  <a
-                    href={product.download}
-                    download
-                    className="inline-flex h-12 items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-6 text-[14.5px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
-                  >
-                    <Download className="size-4" />
-                    Download {product.filename}
-                  </a>
+                  <div className="inline-flex flex-wrap items-center gap-2">
+                    <a
+                      href={product.download}
+                      download
+                      className="inline-flex h-12 items-center gap-2 rounded-full border border-[#212226]/[0.06] bg-[#F0F1F5] px-6 text-[14.5px] font-[450] text-[#121317] transition-colors hover:bg-[#E6EAF0]"
+                    >
+                      <Download className="size-4" />
+                      Download {product.filename}
+                    </a>
+                    {product.id === "droc" && (
+                      <span className="inline-flex items-center rounded-full bg-[#216E39]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#216E39]">
+                        New Version · Stable
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
 

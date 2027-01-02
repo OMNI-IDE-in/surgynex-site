@@ -317,9 +317,9 @@ export const surgynexProducts: SurgynexProduct[] = [
     category: "Digital Radiography Acquisition",
     image: drocImg,
     secondaryImage: spineProofImg,
-    badge: "India's First Multi-Brand DROC",
+    badge: "New Version · Stable",
     filename: "Surgynex_DROC_Production_Setup.exe",
-    fileSize: "~149 MB",
+    fileSize: "~148 MB",
     download:
       "https://github.com/OMNI-IDE-in/surgynex-site/releases/download/v2.0/Surgynex_DROC_Production_Setup.exe",
     description:
